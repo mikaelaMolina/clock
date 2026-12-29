@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Weeks Square Clock</title>
+  <!-- Google Fonts: Lora (editorial serif) & DM Sans (minimal UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. Five Coordinated Soft Weeks Pastel Themes
+       ============================================================ */
+    :root,
+    [data-theme="sakura"] {
+      --outer: #F7DAE2;
+      --card: #FFFAFA;
+      --border: #EFD2DC;
+      --text: #4B333A;
+      --accent: #C8758E;
+      --muted: #9E7C86;
+      --tile-top: #FFF7F9;
+      --tile-bot: #FBEBF0;
+      --shadow: 0 6px 20px -10px rgba(140, 74, 96, 0.22), 0 1px 4px rgba(140, 74, 96, 0.06);
+      --overlay-bg: rgba(255, 250, 250, 0.94);
+    }
+
+    [data-theme="berry"] {
+      --outer: #EFC4D2;
+      --card: #FFF8FA;
+      --border: #E5B3C4;
+      --text: #4A2632;
+      --accent: #B04C6D;
+      --muted: #966878;
+      --tile-top: #FFF2F6;
+      --tile-bot: #F5DEE6;
+      --shadow: 0 6px 20px -10px rgba(128, 48, 76, 0.24), 0 1px 4px rgba(128, 48, 76, 0.06);
+      --overlay-bg: rgba(255, 248, 250, 0.94);
+    }
+
+    [data-theme="linen"] {
+      --outer: #EDE2D8;
+      --card: #FFFCF9;
+      --border: #DFCFC1;
+      --text: #453A34;
+      --accent: #B08B74;
+      --muted: #958276;
+      --tile-top: #FFF8F2;
+      --tile-bot: #F4E9DF;
+      --shadow: 0 6px 20px -10px rgba(110, 86, 68, 0.20), 0 1px 4px rgba(110, 86, 68, 0.05);
+      --overlay-bg: rgba(255, 252, 249, 0.94);
+    }
+
+    [data-theme="lilac"] {
+      --outer: #E7DFF3;
+      --card: #FCFAFF;
+      --border: #D7CBEB;
+      --text: #3A314A;
+      --accent: #8D74B3;
+      --muted: #887A9E;
+      --tile-top: #F8F4FF;
+      --tile-bot: #ECE5F6;
+      --shadow: 0 6px 20px -10px rgba(96, 72, 134, 0.22), 0 1px 4px rgba(96, 72, 134, 0.06);
+      --overlay-bg: rgba(252, 250, 255, 0.94);
+    }
+
+    [data-theme="minimal"] {
+      --outer: #F3F1F2;
+      --card: #FFFFFF;
+      --border: #E5E1E3;
+      --text: #2E2A2C;
+      --accent: #9E8E94;
+      --muted: #8E8387;
+      --tile-top: #FAFAFA;
+      --tile-bot: #F0EEEE;
+      --shadow: 0 6px 20px -10px rgba(60, 52, 56, 0.14), 0 1px 4px rgba(60, 52, 56, 0.04);
+      --overlay-bg: rgba(255, 255, 255, 0.95);
+    }
+
+    /* ============================================================
+       2. Reset & Viewport-Locked Embed Frame
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--outer);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease;
+    }
+
+    .outer-frame {
+      width: 100%;
+      height: 100%;
+      padding: clamp(6px, 5vmin, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--outer);
+      transition: padding 0.24s ease, background-color 0.28s ease;
+    }
+
+    /* Edge mode: no outer frame padding, radius, or border */
+    .outer-frame.no-frame {
+      padding: 0;
+    }
+
+    .clock-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: clamp(12px, 7vmin, 26px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      container-type: size;
+      container-name: clock;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.28s ease, border-color 0.28s ease, border-radius 0.24s ease;
+    }
+
+    .outer-frame.no-frame .clock-card {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       3. Shared Digit Typography
+       ============================================================ */
+    .digits-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--text);
+      line-height: 0.86;
+    }
+
+    .time-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .colon {
+      color: var(--accent);
+      display: inline-block;
+      transform: translateY(-0.06em);
+      padding: 0 0.04em;
+      transition: opacity 0.35s ease;
+    }
+
+    .colon.is-pulse {
+      animation: colonBreath 2s ease-in-out infinite;
+    }
+
+    @keyframes colonBreath {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 0.26; }
+    }
+
+    .ampm-tag {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .sec-tag {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       4. Layout Modes (Stacked / Inline / Flip)
+       ============================================================ */
+
+    /* --- STACKED (HH over MM) — ideal for squares & narrow tall columns --- */
+    .clock-card[data-render-layout="stacked"] .digits-stage {
+      flex-direction: column;
+      gap: clamp(2px, 2cqh, 16px);
+    }
+
+    .clock-card[data-render-layout="stacked"] .time-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2px, 2cqh, 16px);
+      font-size: clamp(18px, min(58cqw, 40cqh), 320px);
+      line-height: 0.86;
+    }
+
+    .clock-card[data-render-layout="stacked"].has-extras .time-block {
+      font-size: clamp(16px, min(52cqw, 33cqh), 260px);
+    }
+
+    .clock-card[data-render-layout="stacked"] .stacked-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 2.5cqw, 10px);
+      font-size: clamp(8px, min(10cqw, 7cqh), 22px);
+      margin-top: clamp(2px, 1.5cqh, 8px);
+    }
+
+    /* --- INLINE (HH:MM) — ideal for wide Notion banners --- */
+    .clock-card[data-render-layout="inline"] .digits-stage {
+      flex-direction: row;
+      padding: 0 4cqw;
+    }
+
+    .clock-card[data-render-layout="inline"] .inline-row {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      font-size: clamp(18px, min(28cqw, 56cqh), 260px);
+      line-height: 0.9;
+      white-space: nowrap;
+    }
+
+    .clock-card[data-render-layout="inline"].has-sec .inline-row {
+      font-size: clamp(16px, min(20cqw, 50cqh), 210px);
+    }
+
+    .clock-card[data-render-layout="inline"].has-ampm:not(.has-sec) .inline-row {
+      font-size: clamp(16px, min(23cqw, 52cqh), 225px);
+    }
+
+    .clock-card[data-render-layout="inline"].has-sec.has-ampm .inline-row {
+      font-size: clamp(14px, min(18cqw, 48cqh), 190px);
+    }
+
+    .clock-card[data-render-layout="inline"] .inline-side {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.14em;
+      margin-left: 0.22em;
+      font-size: 0.34em;
+      vertical-align: middle;
+    }
+
+    /* --- FLIP (Soft Pastel Split-Flap Tiles) --- */
+    .clock-card[data-render-layout="flip"] .flip-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(6px, 6cqmin, 20px);
+      gap: clamp(5px, 4cqmin, 16px);
+      perspective: 700px;
+    }
+
+    /* Top-to-bottom in square/tall */
+    .clock-card[data-render-layout="flip"].is-portrait .flip-stage {
+      flex-direction: column;
+    }
+
+    /* Side-by-side in wide */
+    .clock-card[data-render-layout="flip"].is-wide .flip-stage {
+      flex-direction: row;
+    }
+
+    .flip-tile {
+      position: relative;
+      flex: 1 1 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: clamp(8px, 6cqmin, 18px);
+      background: linear-gradient(180deg, var(--tile-top) 0%, var(--tile-top) 49.5%, var(--tile-bot) 50.5%, var(--tile-bot) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px -4px rgba(100, 65, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      container-type: size;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    /* Crisp 1px horizontal split-flap center crease */
+    .flip-tile::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background-color: var(--border);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Tiny rounded hinge notches on left & right */
+    .flip-tile::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      top: calc(50% - 3px);
+      height: 6px;
+      background:
+        radial-gradient(circle at 3px 3px, var(--card) 2.5px, transparent 2.8px) left center / 6px 6px no-repeat,
+        radial-gradient(circle at 3px 3px, var(--card) 2.5px, transparent 2.8px) right center / 6px 6px no-repeat;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.9;
+    }
+
+    .flip-tile.is-flipping {
+      animation: softFlap 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes softFlap {
+      0% { transform: rotateX(0deg); }
+      45% { transform: rotateX(-20deg) scale(0.985); }
+      78% { transform: rotateX(6deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    .flip-num {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--text);
+      line-height: 0.9;
+      font-size: clamp(16px, min(58cqw, 68cqh), 220px);
+      z-index: 1;
+    }
+
+    /* Tiny tucked optional markers inside flip tiles */
+    .flip-corner {
+      position: absolute;
+      font-size: clamp(7px, min(11cqw, 13cqh), 15px);
+      z-index: 4;
+    }
+
+    .flip-corner.tl {
+      top: clamp(4px, 6cqh, 10px);
+      left: clamp(5px, 7cqw, 11px);
+    }
+
+    .flip-corner.br {
+      bottom: clamp(4px, 6cqh, 10px);
+      right: clamp(5px, 7cqw, 11px);
+    }
+
+    /* ============================================================
+       5. Whisper-Quiet Hover-Only Gear Button
+       ============================================================ */
+    .gear-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--overlay-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.16s ease;
+      z-index: 20;
+    }
+
+    .clock-card:hover .gear-btn,
+    .clock-card:focus-within .gear-btn,
+    .clock-card.touch-reveal .gear-btn {
+      opacity: 0.92;
+      transform: scale(1);
+    }
+
+    .gear-btn:hover {
+      opacity: 1 !important;
+      background-color: var(--card);
+    }
+
+    .gear-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* ============================================================
+       6. Compact Frosted In-Card Settings Overlay
+       ============================================================ */
+    .settings-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--overlay-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .settings-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-overlay::-webkit-scrollbar {
+      width: 4px;
+    }
+    .settings-overlay::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+      border-radius: 999px;
+    }
+
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .settings-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .close-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background-color: var(--tile-bot);
+      color: var(--accent);
+    }
+
+    .settings-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1 0 auto;
+    }
+
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .group-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 4px 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .select-input, .text-input {
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 10px;
+      outline: none;
+    }
+
+    .select-input:focus, .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .tz-err {
+      font-size: 9px;
+      color: #B42348;
+      display: none;
+    }
+
+    .tz-err.show {
+      display: block;
+    }
+
+    .settings-foot {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      width: 100%;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-status {
+      font-size: 9px;
+      color: var(--accent);
+      text-align: center;
+      min-height: 11px;
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .colon.is-pulse,
+      .flip-tile.is-flipping {
+        animation: none !important;
+      }
+      .outer-frame,
+      .clock-card,
+      .gear-btn,
+      .settings-overlay {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-frame" id="outerFrame">
+    <main class="clock-card" id="clockCard" role="timer" aria-label="Loading current time" tabindex="0">
+
+      <!-- Pure Digits Stage (updated cleanly by JS based on active layout) -->
+      <div class="digits-stage" id="digitsStage"></div>
+
+      <!-- Whisper-Quiet Hover-Only Gear Icon (top-right, invisible at rest) -->
+      <button type="button" class="gear-btn" id="gearBtn" title="Settings (S)" aria-label="Open clock settings">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <!-- Compact Frosted In-Card Settings Overlay -->
+      <section class="settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Clock settings">
+        <div class="settings-head">
+          <span class="settings-title">Clock Settings</span>
+          <button type="button" class="close-btn" id="closeBtn" aria-label="Close settings">&times;</button>
+        </div>
+
+        <div class="settings-body">
+          <!-- 5 Theme Swatches -->
+          <div class="group">
+            <span class="group-label">Theme</span>
+            <div class="swatch-row" id="themeSwatches">
+              <button type="button" class="swatch-btn" data-theme="sakura" title="Sakura" style="background:linear-gradient(135deg,#F7DAE2 50%,#C8758E 50%);"></button>
+              <button type="button" class="swatch-btn" data-theme="berry" title="Berry" style="background:linear-gradient(135deg,#EFC4D2 50%,#B04C6D 50%);"></button>
+              <button type="button" class="swatch-btn" data-theme="linen" title="Linen" style="background:linear-gradient(135deg,#EDE2D8 50%,#B08B74 50%);"></button>
+              <button type="button" class="swatch-btn" data-theme="lilac" title="Lilac" style="background:linear-gradient(135deg,#E7DFF3 50%,#8D74B3 50%);"></button>
+              <button type="button" class="swatch-btn" data-theme="minimal" title="Minimal" style="background:linear-gradient(135deg,#F3F1F2 50%,#9E8E94 50%);"></button>
+            </div>
+          </div>
+
+          <!-- Layout Segmented Toggle -->
+          <div class="group">
+            <span class="group-label">Layout</span>
+            <div class="seg-row" id="layoutBtns">
+              <button type="button" class="seg-btn" data-layout="auto">Auto</button>
+              <button type="button" class="seg-btn" data-layout="stacked">Stacked</button>
+              <button type="button" class="seg-btn" data-layout="inline">Inline</button>
+              <button type="button" class="seg-btn" data-layout="flip">Flip</button>
+            </div>
+          </div>
+
+          <!-- Format Toggle -->
+          <div class="group">
+            <span class="group-label">Format</span>
+            <div class="seg-row" id="fmtBtns">
+              <button type="button" class="seg-btn" data-fmt="12">12h</button>
+              <button type="button" class="seg-btn" data-fmt="24">24h</button>
+            </div>
+          </div>
+
+          <!-- Switches -->
+          <div class="group">
+            <span class="group-label">Display</span>
+            <div class="toggle-grid">
+              <label class="check-row"><input type="checkbox" id="optLz" /><span>Leading zero</span></label>
+              <label class="check-row"><input type="checkbox" id="optFrame" /><span>Outer frame</span></label>
+              <label class="check-row"><input type="checkbox" id="optAmpm" /><span>AM / PM</span></label>
+              <label class="check-row"><input type="checkbox" id="optSec" /><span>Seconds</span></label>
+              <label class="check-row"><input type="checkbox" id="optPulse" /><span>Pulse colon</span></label>
+            </div>
+          </div>
+
+          <!-- Timezone -->
+          <div class="group">
+            <label class="group-label" for="tzSelect">Timezone</label>
+            <select id="tzSelect" class="select-input">
+              <option value="auto">Auto (Local)</option>
+              <option value="Asia/Manila">Asia/Manila</option>
+              <option value="Europe/Berlin">Europe/Berlin</option>
+              <option value="Europe/London">Europe/London</option>
+              <option value="America/New_York">America/New_York</option>
+              <option value="America/Los_Angeles">America/Los_Angeles</option>
+              <option value="Asia/Tokyo">Asia/Tokyo</option>
+              <option value="Asia/Singapore">Asia/Singapore</option>
+              <option value="Australia/Sydney">Australia/Sydney</option>
+              <option value="UTC">UTC</option>
+              <option value="custom">Custom IANA…</option>
+            </select>
+            <input type="text" id="tzCustom" class="text-input" placeholder="e.g. Pacific/Auckland" style="display:none;" />
+            <span class="tz-err" id="tzErr">Invalid IANA timezone</span>
+          </div>
+        </div>
+
+        <div class="settings-foot">
+          <button type="button" class="copy-btn" id="copyBtn">Copy Embed URL</button>
+          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Constants & Defaults
+      // ============================================================
+      const STORAGE_KEY = 'soft_weeks_square_clock_v1';
+      const VALID_THEMES = ['sakura', 'berry', 'linen', 'lilac', 'minimal'];
+      const VALID_LAYOUTS = ['auto', 'stacked', 'inline', 'flip'];
+      const VALID_FMTS = ['12', '24'];
+      const PRESET_TZS = [
+        'Asia/Manila', 'Europe/Berlin', 'Europe/London',
+        'America/New_York', 'America/Los_Angeles', 'Asia/Tokyo',
+        'Asia/Singapore', 'Australia/Sydney', 'UTC'
+      ];
+
+      const DEFAULTS = {
+        theme: 'sakura',
+        layout: 'auto',
+        fmt: '12',
+        lz: true,
+        ampm: false,
+        sec: false,
+        pulse: true,
+        frame: true,
+        tz: 'auto'
+      };
+
+      // Safe localStorage wrappers (iframe-safe)
+      function readStore() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writeStore(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Ignore blocked storage in sandboxed iframes
+        }
+      }
+
+      function isValidTz(tz) {
+        if (!tz || tz === 'auto') return true;
+        try {
+          new Intl.DateTimeFormat('en-US', { timeZone: tz });
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function parseBool(v, fallback) {
+        if (v === '1' || v === 'true') return true;
+        if (v === '0' || v === 'false') return false;
+        return fallback;
+      }
+
+      function pick(v, list, fallback) {
+        return (v && list.includes(v)) ? v : fallback;
+      }
+
+      // Precedence: Defaults <- localStorage <- URL query params
+      const stored = readStore();
+      const params = new URLSearchParams(window.location.search);
+
+      const state = {
+        theme: pick(params.get('theme'), VALID_THEMES, pick(stored.theme, VALID_THEMES, DEFAULTS.theme)),
+        layout: pick(params.get('layout'), VALID_LAYOUTS, pick(stored.layout, VALID_LAYOUTS, DEFAULTS.layout)),
+        fmt: pick(params.get('fmt'), VALID_FMTS, pick(stored.fmt, VALID_FMTS, DEFAULTS.fmt)),
+        lz: parseBool(params.get('lz'), typeof stored.lz === 'boolean' ? stored.lz : DEFAULTS.lz),
+        ampm: parseBool(params.get('ampm'), typeof stored.ampm === 'boolean' ? stored.ampm : DEFAULTS.ampm),
+        sec: parseBool(params.get('sec'), typeof stored.sec === 'boolean' ? stored.sec : DEFAULTS.sec),
+        pulse: parseBool(params.get('pulse'), typeof stored.pulse === 'boolean' ? stored.pulse : DEFAULTS.pulse),
+        frame: parseBool(params.get('frame'), typeof stored.frame === 'boolean' ? stored.frame : DEFAULTS.frame),
+        tz: (params.get('tz') && isValidTz(params.get('tz'))) ? params.get('tz')
+          : ((stored.tz && isValidTz(stored.tz)) ? stored.tz : DEFAULTS.tz)
+      };
+
+      function persist() {
+        writeStore(state);
+      }
+
+      // ============================================================
+      // 2. DOM Elements
+      // ============================================================
+      const el = {
+        outerFrame: document.getElementById('outerFrame'),
+        clockCard: document.getElementById('clockCard'),
+        digitsStage: document.getElementById('digitsStage'),
+        gearBtn: document.getElementById('gearBtn'),
+        settingsOverlay: document.getElementById('settingsOverlay'),
+        closeBtn: document.getElementById('closeBtn'),
+        themeSwatches: document.getElementById('themeSwatches'),
+        layoutBtns: document.getElementById('layoutBtns'),
+        fmtBtns: document.getElementById('fmtBtns'),
+        optLz: document.getElementById('optLz'),
+        optFrame: document.getElementById('optFrame'),
+        optAmpm: document.getElementById('optAmpm'),
+        optSec: document.getElementById('optSec'),
+        optPulse: document.getElementById('optPulse'),
+        tzSelect: document.getElementById('tzSelect'),
+        tzCustom: document.getElementById('tzCustom'),
+        tzErr: document.getElementById('tzErr'),
+        copyBtn: document.getElementById('copyBtn'),
+        copyStatus: document.getElementById('copyStatus')
+      };
+
+      // Track DOM state to avoid unnecessary rebuilds (prevents flip stutter)
+      let currentRenderMode = null;
+      let prevHourStr = null;
+      let prevMinStr = null;
+      let touchTimer = null;
+      let tickTimeout = null;
+
+      // ============================================================
+      // 3. Time & Layout Calculation
+      // ============================================================
+      function getActiveTz() {
+        if (state.tz && state.tz !== 'auto' && isValidTz(state.tz)) return state.tz;
+        try {
+          return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        } catch (e) {
+          return 'UTC';
+        }
+      }
+
+      function getTimeParts() {
+        const now = new Date();
+        const tz = getActiveTz();
+        let h24 = now.getHours();
+        let m = now.getMinutes();
+        let s = now.getSeconds();
+
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: tz,
+            hourCycle: 'h23',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          }).formatToParts(now);
+          const map = {};
+          for (const p of parts) map[p.type] = p.value;
+          h24 = parseInt(map.hour, 10) % 24;
+          m = parseInt(map.minute, 10);
+          s = parseInt(map.second, 10);
+        } catch (e) {
+          // Fallback to local clock already set
+        }
+
+        const is12 = state.fmt === '12';
+        const period = h24 >= 12 ? 'PM' : 'AM';
+        const displayH = is12 ? (h24 % 12 || 12) : h24;
+        const hh = state.lz ? String(displayH).padStart(2, '0') : String(displayH);
+        const mm = String(m).padStart(2, '0');
+        const ss = String(s).padStart(2, '0');
+        return { hh, mm, ss, period, tz };
+      }
+
+      function getAspectIsWide() {
+        const rect = el.clockCard.getBoundingClientRect();
+        if (rect.height <= 0) return false;
+        return (rect.width / rect.height) >= 1.3;
+      }
+
+      function getResolvedLayout() {
+        if (state.layout === 'auto') {
+          return getAspectIsWide() ? 'inline' : 'stacked';
+        }
+        return state.layout;
+      }
+
+      function applyAppearance() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        el.outerFrame.classList.toggle('no-frame', !state.frame);
+
+        const isWide = getAspectIsWide();
+        const layout = getResolvedLayout();
+        el.clockCard.setAttribute('data-render-layout', layout);
+        el.clockCard.classList.toggle('is-wide', isWide);
+        el.clockCard.classList.toggle('is-portrait', !isWide);
+        el.clockCard.classList.toggle('has-sec', state.sec);
+        el.clockCard.classList.toggle('has-ampm', state.ampm && state.fmt === '12');
+        el.clockCard.classList.toggle('has-extras', state.sec || (state.ampm && state.fmt === '12'));
+
+        if (currentRenderMode !== layout) {
+          buildStageDOM(layout);
+          currentRenderMode = layout;
+          prevHourStr = null;
+          prevMinStr = null;
+        }
+      }
+
+      function buildStageDOM(layout) {
+        if (layout === 'stacked') {
+          el.digitsStage.innerHTML = `
+            <div class="time-block">
+              <span id="valH">--</span>
+              <span id="valM">--</span>
+            </div>
+            <div class="stacked-meta" id="stackedMeta" style="display:none;">
+              <span class="ampm-tag" id="valAmpm" style="display:none;"></span>
+              <span class="sec-tag" id="valSec" style="display:none;"></span>
+            </div>
+          `;
+        } else if (layout === 'inline') {
+          el.digitsStage.innerHTML = `
+            <div class="inline-row">
+              <span id="valH">--</span><span class="colon" id="valColon">:</span><span id="valM">--</span>
+              <span class="inline-side" id="inlineSide" style="display:none;">
+                <span class="ampm-tag" id="valAmpm" style="display:none;"></span>
+                <span class="sec-tag" id="valSec" style="display:none;"></span>
+              </span>
+            </div>
+          `;
+        } else {
+          el.digitsStage.innerHTML = `
+            <div class="flip-stage">
+              <div class="flip-tile" id="tileH">
+                <span class="ampm-tag flip-corner tl" id="valAmpm" style="display:none;"></span>
+                <span class="flip-num" id="valH">--</span>
+              </div>
+              <div class="flip-tile" id="tileM">
+                <span class="flip-num" id="valM">--</span>
+                <span class="sec-tag flip-corner br" id="valSec" style="display:none;"></span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function triggerFlip(tileEl) {
+        if (!tileEl) return;
+        tileEl.classList.remove('is-flipping');
+        void tileEl.offsetWidth;
+        tileEl.classList.add('is-flipping');
+      }
+
+      function renderTime() {
+        const t = getTimeParts();
+        const showAmpm = state.ampm && state.fmt === '12';
+        const valH = document.getElementById('valH');
+        const valM = document.getElementById('valM');
+        const valSec = document.getElementById('valSec');
+        const valAmpm = document.getElementById('valAmpm');
+        const valColon = document.getElementById('valColon');
+
+        if (currentRenderMode === 'flip') {
+          if (prevHourStr !== null && prevHourStr !== t.hh) triggerFlip(document.getElementById('tileH'));
+          if (prevMinStr !== null && prevMinStr !== t.mm) triggerFlip(document.getElementById('tileM'));
+        }
+
+        if (valH) valH.textContent = t.hh;
+        if (valM) valM.textContent = t.mm;
+        prevHourStr = t.hh;
+        prevMinStr = t.mm;
+
+        if (valColon) valColon.classList.toggle('is-pulse', state.pulse);
+
+        if (valAmpm) {
+          valAmpm.style.display = showAmpm ? '' : 'none';
+          valAmpm.textContent = t.period;
+        }
+        if (valSec) {
+          valSec.style.display = state.sec ? '' : 'none';
+          valSec.textContent = currentRenderMode === 'inline' ? `:${t.ss}` : t.ss;
+        }
+
+        const stackedMeta = document.getElementById('stackedMeta');
+        if (stackedMeta) stackedMeta.style.display = (showAmpm || state.sec) ? 'flex' : 'none';
+
+        const inlineSide = document.getElementById('inlineSide');
+        if (inlineSide) inlineSide.style.display = (showAmpm || state.sec) ? 'inline-flex' : 'none';
+
+        // Screen-reader accessible time announcement (no extra visible text)
+        const periodStr = state.fmt === '12' ? ` ${t.period}` : '';
+        const secStr = state.sec ? ` and ${parseInt(t.ss, 10)} seconds` : '';
+        el.clockCard.setAttribute('aria-label', `${parseInt(t.hh, 10)}:${t.mm}${secStr}${periodStr}`);
+      }
+
+      // Drift-free boundary scheduling
+      function scheduleTick() {
+        clearTimeout(tickTimeout);
+        const delay = 1000 - (Date.now() % 1000) + 10;
+        tickTimeout = setTimeout(() => {
+          renderTime();
+          scheduleTick();
+        }, delay);
+      }
+
+      // ============================================================
+      // 4. Settings UI & Embed URL Builder
+      // ============================================================
+      function syncSettingsUI() {
+        el.themeSwatches.querySelectorAll('.swatch-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.theme === state.theme);
+        });
+        el.layoutBtns.querySelectorAll('.seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.layout === state.layout);
+        });
+        el.fmtBtns.querySelectorAll('.seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.fmt === state.fmt);
+        });
+        el.optLz.checked = state.lz;
+        el.optFrame.checked = state.frame;
+        el.optAmpm.checked = state.ampm;
+        el.optSec.checked = state.sec;
+        el.optPulse.checked = state.pulse;
+
+        if (state.tz === 'auto') {
+          el.tzSelect.value = 'auto';
+          el.tzCustom.style.display = 'none';
+        } else if (PRESET_TZS.includes(state.tz)) {
+          el.tzSelect.value = state.tz;
+          el.tzCustom.style.display = 'none';
+        } else {
+          el.tzSelect.value = 'custom';
+          el.tzCustom.style.display = 'block';
+          el.tzCustom.value = state.tz;
+        }
+        el.tzErr.classList.remove('show');
+      }
+
+      function buildEmbedUrl() {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('theme', state.theme);
+        url.searchParams.set('layout', state.layout);
+        url.searchParams.set('fmt', state.fmt);
+        url.searchParams.set('lz', state.lz ? '1' : '0');
+        url.searchParams.set('ampm', state.ampm ? '1' : '0');
+        url.searchParams.set('sec', state.sec ? '1' : '0');
+        url.searchParams.set('pulse', state.pulse ? '1' : '0');
+        url.searchParams.set('frame', state.frame ? '1' : '0');
+        url.searchParams.set('tz', state.tz);
+        return url.toString();
+      }
+
+      function copyEmbedUrl() {
+        const text = buildEmbedUrl();
+        const showCopied = () => {
+          el.copyStatus.textContent = 'Embed URL copied';
+          setTimeout(() => { el.copyStatus.textContent = ''; }, 1800);
+        };
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCopied();
+          } catch (e) {
+            el.copyStatus.textContent = 'Select & copy URL';
+          }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function openSettings() {
+        syncSettingsUI();
+        el.settingsOverlay.classList.add('open');
+      }
+
+      function closeSettings() {
+        el.settingsOverlay.classList.remove('open');
+      }
+
+      // ============================================================
+      // 5. Event Listeners & Keyboard Shortcuts
+      // ============================================================
+      el.gearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSettings();
+      });
+      el.closeBtn.addEventListener('click', closeSettings);
+
+      // Tap anywhere on touch devices to briefly reveal gear icon
+      el.clockCard.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' && !el.settingsOverlay.classList.contains('open')) {
+          el.clockCard.classList.add('touch-reveal');
+          clearTimeout(touchTimer);
+          touchTimer = setTimeout(() => el.clockCard.classList.remove('touch-reveal'), 2600);
+        }
+      });
+
+      el.themeSwatches.addEventListener('click', (e) => {
+        const b = e.target.closest('.swatch-btn');
+        if (!b) return;
+        state.theme = b.dataset.theme;
+        persist();
+        applyAppearance();
+        renderTime();
+        syncSettingsUI();
+      });
+
+      el.layoutBtns.addEventListener('click', (e) => {
+        const b = e.target.closest('.seg-btn');
+        if (!b) return;
+        state.layout = b.dataset.layout;
+        persist();
+        applyAppearance();
+        renderTime();
+        syncSettingsUI();
+      });
+
+      el.fmtBtns.addEventListener('click', (e) => {
+        const b = e.target.closest('.seg-btn');
+        if (!b) return;
+        state.fmt = b.dataset.fmt;
+        persist();
+        applyAppearance();
+        renderTime();
+        syncSettingsUI();
+      });
+
+      const toggles = [
+        [el.optLz, 'lz'],
+        [el.optFrame, 'frame'],
+        [el.optAmpm, 'ampm'],
+        [el.optSec, 'sec'],
+        [el.optPulse, 'pulse']
+      ];
+      for (const [checkbox, key] of toggles) {
+        checkbox.addEventListener('change', () => {
+          state[key] = checkbox.checked;
+          persist();
+          applyAppearance();
+          renderTime();
+        });
+      }
+
+      el.tzSelect.addEventListener('change', (e) => {
+        const v = e.target.value;
+        el.tzErr.classList.remove('show');
+        if (v === 'custom') {
+          el.tzCustom.style.display = 'block';
+          el.tzCustom.focus();
+          return;
+        }
+        el.tzCustom.style.display = 'none';
+        state.tz = v;
+        persist();
+        renderTime();
+      });
+
+      el.tzCustom.addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        if (!v) {
+          el.tzErr.classList.remove('show');
+          return;
+        }
+        if (isValidTz(v)) {
+          el.tzErr.classList.remove('show');
+          state.tz = v;
+          persist();
+          renderTime();
+        } else {
+          el.tzErr.classList.add('show');
+        }
+      });
+
+      el.copyBtn.addEventListener('click', copyEmbedUrl);
+
+      // Keyboard shortcuts (ignored while typing in inputs)
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (e.key === 'Escape') {
+          closeSettings();
+          return;
+        }
+        if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+        const k = e.key.toLowerCase();
+        if (k === 's') {
+          el.settingsOverlay.classList.contains('open') ? closeSettings() : openSettings();
+        } else if (k === 'f') {
+          state.fmt = state.fmt === '12' ? '24' : '12';
+          persist();
+          applyAppearance();
+          renderTime();
+          syncSettingsUI();
+        } else if (k === 'l') {
+          const idx = VALID_LAYOUTS.indexOf(state.layout);
+          state.layout = VALID_LAYOUTS[(idx + 1) % VALID_LAYOUTS.length];
+          persist();
+          applyAppearance();
+          renderTime();
+          syncSettingsUI();
+        } else if (k === 't') {
+          const idx = VALID_THEMES.indexOf(state.theme);
+          state.theme = VALID_THEMES[(idx + 1) % VALID_THEMES.length];
+          persist();
+          applyAppearance();
+          renderTime();
+          syncSettingsUI();
+        }
+      });
+
+      // Re-evaluate layout seamlessly on resize (Auto / Flip orientation)
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          applyAppearance();
+          renderTime();
+        }).observe(el.clockCard);
+      } else {
+        window.addEventListener('resize', () => {
+          applyAppearance();
+          renderTime();
+        });
+      }
+
+      // Instant re-sync on visibility/focus return
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          renderTime();
+          scheduleTick();
+        }
+      });
+      window.addEventListener('focus', () => {
+        renderTime();
+        scheduleTick();
+      });
+
+      // Boot
+      applyAppearance();
+      renderTime();
+      scheduleTick();
+    })();
+  </script>
+</body>
+</html>
