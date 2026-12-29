@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Weeks Quote Widget</title>
+  <!-- Cute inline SVG sakura favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23E598B0'%3E%3Ccircle cx='16' cy='9' r='5'/%3E%3Ccircle cx='22.6' cy='13.8' r='5'/%3E%3Ccircle cx='20' cy='21.6' r='5'/%3E%3Ccircle cx='12' cy='21.6' r='5'/%3E%3Ccircle cx='9.4' cy='13.8' r='5'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23B85D78'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Lora (editorial serif) + DM Sans (micro UI & vertical credit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       Theme Tokens (Default: Sakura — Soft Weeks match)
+       ============================================================ */
+    :root {
+      --outer-bg: #F7DAE2;
+      --outer-border: transparent;
+      --card-bg: #FFFAFA;
+      --card-border: rgba(184, 93, 120, 0.10);
+      --card-shadow: 0 1px 0 rgba(184, 93, 120, 0.06);
+      --ink: #4A3338;
+      --accent: #B85D78;
+      --eyebrow: #B8788A;
+      --muted: #84636B;
+      --controls: #A97583;
+      --controls-hover: #7E3F52;
+      --brand: #9A5568;
+      --progress-track: rgba(184, 93, 120, 0.12);
+      --progress-fill: #E7B8C5;
+      --progress-tip: #B85D78;
+      --drawer-bg: rgba(255, 250, 250, 0.98);
+      --input-bg: #FFFFFF;
+      --input-border: rgba(184, 93, 120, 0.20);
+      --pill-active-bg: #B85D78;
+      --pill-active-ink: #FFFFFF;
+    }
+
+    [data-theme="rose"] {
+      --outer-bg: #EEBCCB;
+      --outer-border: transparent;
+      --card-bg: #FFF9FA;
+      --card-border: rgba(159, 72, 99, 0.12);
+      --card-shadow: 0 1px 0 rgba(159, 72, 99, 0.07);
+      --ink: #432A30;
+      --accent: #9F4863;
+      --eyebrow: #A8647A;
+      --muted: #7C5661;
+      --controls: #9E6375;
+      --controls-hover: #6E2F43;
+      --brand: #8B3E56;
+      --progress-track: rgba(159, 72, 99, 0.14);
+      --progress-fill: #D995AA;
+      --progress-tip: #9F4863;
+      --drawer-bg: rgba(255, 249, 250, 0.98);
+      --input-border: rgba(159, 72, 99, 0.22);
+      --pill-active-bg: #9F4863;
+    }
+
+    [data-theme="linen"] {
+      --outer-bg: #EEDFD8;
+      --outer-border: transparent;
+      --card-bg: #FFFDFB;
+      --card-border: rgba(156, 106, 96, 0.12);
+      --card-shadow: 0 1px 0 rgba(156, 106, 96, 0.06);
+      --ink: #463532;
+      --accent: #9C6A60;
+      --eyebrow: #A47B72;
+      --muted: #7E6660;
+      --controls: #9E7C74;
+      --controls-hover: #6F4B43;
+      --brand: #885C53;
+      --progress-track: rgba(156, 106, 96, 0.13);
+      --progress-fill: #DFC0B6;
+      --progress-tip: #9C6A60;
+      --drawer-bg: rgba(255, 253, 251, 0.98);
+      --input-border: rgba(156, 106, 96, 0.22);
+      --pill-active-bg: #9C6A60;
+    }
+
+    [data-theme="lilac"] {
+      --outer-bg: #E7DDF0;
+      --outer-border: transparent;
+      --card-bg: #FCFAFF;
+      --card-border: rgba(129, 99, 153, 0.12);
+      --card-shadow: 0 1px 0 rgba(129, 99, 153, 0.06);
+      --ink: #3D3148;
+      --accent: #816399;
+      --eyebrow: #9379A8;
+      --muted: #6F5F7D;
+      --controls: #8F77A3;
+      --controls-hover: #5E4375;
+      --brand: #705387;
+      --progress-track: rgba(129, 99, 153, 0.14);
+      --progress-fill: #CCB8DD;
+      --progress-tip: #816399;
+      --drawer-bg: rgba(252, 250, 255, 0.98);
+      --input-border: rgba(129, 99, 153, 0.22);
+      --pill-active-bg: #816399;
+    }
+
+    [data-theme="minimal"] {
+      --outer-bg: #FFFFFF;
+      --outer-border: transparent;
+      --card-bg: #FFFFFF;
+      --card-border: rgba(184, 93, 120, 0.18);
+      --card-shadow: none;
+      --ink: #4A3338;
+      --accent: #B85D78;
+      --eyebrow: #B8788A;
+      --muted: #84636B;
+      --controls: #A97583;
+      --controls-hover: #7E3F52;
+      --brand: #9A5568;
+      --progress-track: rgba(184, 93, 120, 0.10);
+      --progress-fill: #E7B8C5;
+      --progress-tip: #B85D78;
+      --drawer-bg: rgba(255, 255, 255, 0.99);
+      --input-border: rgba(184, 93, 120, 0.20);
+      --pill-active-bg: #B85D78;
+    }
+
+    /* ============================================================
+       Reset & Full-Viewport Framing
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--outer-bg);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    @media (max-height: 300px) {
+      html, body {
+        overflow-y: auto;
+      }
+    }
+
+    .viewport-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--outer-bg);
+      transition: background-color 0.3s ease;
+    }
+
+    /* Outer Frame: mirrors Indify's solid colored border framing the centered card */
+    .widget-frame {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(22px, 6.2vw, 38px) clamp(26px, 7.5vw, 46px) clamp(10px, 2.6vw, 14px);
+      background-color: var(--outer-bg);
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Seamless edge-to-edge inside compact Notion embeds (<= 560px) */
+    @media (max-width: 560px) {
+      .widget-frame {
+        max-width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        padding: clamp(22px, 6.8vw, 38px) clamp(26px, 8.2vw, 46px) clamp(10px, 3vw, 14px);
+      }
+    }
+
+    /* ============================================================
+       Inner Editorial Card
+       ============================================================ */
+    .quote-card {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(16px, 4vw, 24px) clamp(18px, 4.5vw, 28px) clamp(14px, 3.2vw, 20px);
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Whisper-quiet top center eyebrow */
+    .eyebrow {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(9.5px, 2vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--eyebrow);
+      text-transform: lowercase;
+      text-align: center;
+      user-select: none;
+      line-height: 1.2;
+      white-space: nowrap;
+      opacity: 0.92;
+      z-index: 2;
+    }
+
+    /* Top-right hover toolbar (pure & invisible when idle on desktop) */
+    .hover-toolbar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 10;
+    }
+
+    .quote-card:hover .hover-toolbar,
+    .quote-card:focus-within .hover-toolbar,
+    .quote-card.toolbar-visible .hover-toolbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hover-toolbar {
+        opacity: 0.55;
+        transform: translateY(0);
+      }
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--controls);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--controls-hover);
+      background-color: var(--progress-track);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .icon-btn.is-fav {
+      color: var(--accent);
+    }
+
+    /* Center Hero Quote Area */
+    .quote-center {
+      flex: 1 1 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px clamp(14px, 4vw, 24px) 10px clamp(6px, 2vw, 14px);
+      min-height: 0;
+    }
+
+    .quote-block {
+      width: 100%;
+      max-width: min(74%, 27ch);
+      text-align: left;
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.02rem, 3.6vw, 1.44rem);
+      font-weight: 400;
+      line-height: 1.56;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+      transition: opacity 0.34s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .quote-block.is-transitioning {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    /* Vertical Rotated Credit / Index (signature Indify detail) */
+    .vertical-credit {
+      position: absolute;
+      right: clamp(8px, 2vw, 13px);
+      bottom: clamp(12px, 3vw, 18px);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(8.5px, 1.7vw, 10px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+      user-select: none;
+      line-height: 1;
+      opacity: 0.82;
+      max-height: 68%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* Whisper-Quiet Bottom Controls inside Card */
+    .bottom-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2.2vw, 14px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(10.5px, 2vw, 11.5px);
+      font-weight: 400;
+      color: var(--controls);
+      letter-spacing: 0.02em;
+      opacity: 0.55;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .quote-card:hover .bottom-controls,
+    .quote-card:focus-within .bottom-controls,
+    .quote-card.idle-show .bottom-controls {
+      opacity: 0.85;
+    }
+
+    .quote-card.idle-clean .bottom-controls {
+      opacity: 0.38;
+    }
+
+    .quote-card.idle-clean:hover .bottom-controls,
+    .quote-card.idle-clean:focus-within .bottom-controls {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px;
+      border-radius: 3px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--controls-hover);
+      background-color: var(--progress-track);
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 1.5px solid var(--accent);
+    }
+
+    .ctrl-index {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-size: clamp(10px, 1.9vw, 11px);
+      padding: 0 2px;
+    }
+
+    /* Hairline 2px auto-cycle progress bar tucked along bottom inner edge */
+    .progress-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--progress-track);
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .progress-rail.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--progress-fill), var(--progress-tip));
+      transform-origin: left center;
+      will-change: width;
+    }
+
+    /* Tiny Inline Toast */
+    .mini-toast {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 25;
+      box-shadow: 0 2px 8px rgba(184, 93, 120, 0.12);
+      white-space: nowrap;
+    }
+
+    .mini-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       Outer Brand Footer (mirroring "Powered by Indify")
+       ============================================================ */
+    .brand-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: clamp(9px, 2.2vw, 13px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11.5px, 2.3vw, 12.5px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--brand);
+      user-select: none;
+      line-height: 1;
+    }
+
+    .sakura-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* ============================================================
+       In-Card Customize & Manage Drawer
+       ============================================================ */
+    .settings-drawer {
+      position: absolute;
+      inset: 0;
+      background-color: var(--drawer-bg);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settings-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--progress-track);
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 12px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .drawer-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: var(--progress-fill);
+      border-radius: 999px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--accent);
+      background: var(--progress-track);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      flex-shrink: 0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11.5px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea-input {
+      font-family: 'Lora', Georgia, serif;
+      resize: vertical;
+      min-height: 52px;
+      line-height: 1.45;
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--input-border);
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--progress-track);
+    }
+
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .custom-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--progress-track);
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .custom-item-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .custom-item-del:hover {
+      color: var(--accent);
+    }
+
+    .drawer-footer {
+      padding-top: 10px;
+      border-top: 1px solid var(--progress-track);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quote-block, .settings-drawer, .hover-toolbar, .bottom-controls {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="widget-frame" id="widgetFrame">
+      <!-- Centered Editorial Quote Card -->
+      <section class="quote-card idle-show" id="quoteCard" aria-label="Soft Weeks Quote Widget" tabindex="0">
+
+        <!-- Whisper-quiet top center category eyebrow -->
+        <div class="eyebrow" id="eyebrow">❀ — self-love — ✧</div>
+
+        <!-- Subtle hover-only top-right toolbar -->
+        <div class="hover-toolbar" role="toolbar" aria-label="Quote actions">
+          <button type="button" class="icon-btn" id="favBtn" title="Favorite (F)" aria-label="Toggle favorite">
+            <svg id="favIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="copyBtn" title="Copy quote (C)" aria-label="Copy quote">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="playPauseBtn" title="Play / Pause auto-cycle (Space)" aria-label="Toggle auto-cycle">
+            <svg id="playPauseIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="Customize widget" aria-label="Open settings">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Inline Toast -->
+        <div class="mini-toast" id="miniToast" role="status" aria-live="polite">Copied ❀</div>
+
+        <!-- Hero Quote Block -->
+        <div class="quote-center">
+          <blockquote class="quote-block" id="quoteText"></blockquote>
+        </div>
+
+        <!-- Signature Vertical Rotated Credit / Index -->
+        <div class="vertical-credit" id="verticalCredit"></div>
+
+        <!-- Whisper-Quiet Bottom Controls -->
+        <nav class="bottom-controls" aria-label="Quote navigation">
+          <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous quote">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Previous</span>
+          </button>
+          <span class="ctrl-index" id="counterText">01 / 60</span>
+          <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next quote">
+            <span>Next</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button type="button" class="ctrl-btn" id="shuffleBtn" title="Shuffle quote (R)" aria-label="Shuffle quote">
+            <svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Hairline 2px Auto-Cycle Progress Bar -->
+        <div class="progress-rail" id="progressRail" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- In-Card Customize & Manage Drawer -->
+        <div class="settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-label="Customize widget">
+          <div class="drawer-header">
+            <span class="drawer-title">
+              <svg class="sakura-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <g fill="currentColor" opacity="0.85">
+                  <path d="M16 15 C12 9, 10 4, 16 3 C22 4, 20 9, 16 15 Z" />
+                  <path d="M16 15 C20 11, 26 9, 28 14 C27 19, 21 18, 16 15 Z" />
+                  <path d="M16 15 C21 18, 25 23, 21 27 C17 28, 16 21, 16 15 Z" />
+                  <path d="M16 15 C15 21, 14 28, 10 27 C6 23, 11 18, 16 15 Z" />
+                  <path d="M16 15 C11 18, 5 19, 4 14 C6 9, 12 11, 16 15 Z" />
+                </g>
+                <circle cx="16" cy="15.5" r="2.2" fill="#FFFAFA" />
+              </svg>
+              Customize Widget
+            </span>
+            <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <div class="drawer-body">
+            <!-- Theme Swatches -->
+            <div class="field-group">
+              <span class="field-label">Theme Palette</span>
+              <div class="swatch-row" id="themeSwatches">
+                <button type="button" class="swatch-btn" data-theme="sakura"><span class="swatch-dot" style="background:#F7DAE2;"></span>Sakura</button>
+                <button type="button" class="swatch-btn" data-theme="rose"><span class="swatch-dot" style="background:#EEBCCB;"></span>Berry Rose</button>
+                <button type="button" class="swatch-btn" data-theme="linen"><span class="swatch-dot" style="background:#EEDFD8;"></span>Warm Linen</button>
+                <button type="button" class="swatch-btn" data-theme="lilac"><span class="swatch-dot" style="background:#E7DDF0;"></span>Soft Lilac</button>
+                <button type="button" class="swatch-btn" data-theme="minimal"><span class="swatch-dot" style="background:#FFFFFF;"></span>Minimal</button>
+              </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="field-group">
+              <span class="field-label">Category</span>
+              <div class="chip-row" id="categoryChips">
+                <button type="button" class="chip-btn" data-cat="all">All (60)</button>
+                <button type="button" class="chip-btn" data-cat="self-love">Self-Love</button>
+                <button type="button" class="chip-btn" data-cat="habits">Habit Tracking</button>
+                <button type="button" class="chip-btn" data-cat="motivation">Motivation</button>
+                <button type="button" class="chip-btn" data-cat="rest">Rest &amp; Mind</button>
+                <button type="button" class="chip-btn" data-cat="favorites">Favorites</button>
+              </div>
+            </div>
+
+            <!-- Cycle Mode -->
+            <div class="field-group">
+              <label class="field-label" for="modeSelect">Cycle Mode</label>
+              <select id="modeSelect" class="select-input">
+                <option value="daily">Daily (one quote per day)</option>
+                <option value="15">Auto · every 15 seconds</option>
+                <option value="30">Auto · every 30 seconds</option>
+                <option value="60">Auto · every 60 seconds</option>
+                <option value="300">Auto · every 5 minutes</option>
+                <option value="manual">Manual only</option>
+              </select>
+            </div>
+
+            <!-- Brand & Vertical Credit -->
+            <div class="field-group">
+              <label class="field-label" for="brandInput">Footer Brand Text</label>
+              <input type="text" id="brandInput" class="text-input" placeholder="e.g. Soft Weeks" maxlength="40" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="creditInput">Vertical Credit Handle</label>
+              <input type="text" id="creditInput" class="text-input" placeholder="e.g. Soft Weeks · @softweeks" maxlength="48" />
+            </div>
+
+            <!-- Rest Controls Visibility -->
+            <label class="checkbox-row">
+              <input type="checkbox" id="idleControlsCheck" />
+              <span>Keep bottom controls ultra-faint until hover</span>
+            </label>
+
+            <!-- Add Custom Quote -->
+            <div class="field-group">
+              <label class="field-label" for="customQuoteInput">Add Custom Quote</label>
+              <textarea id="customQuoteInput" class="textarea-input" placeholder="Write a gentle reminder..."></textarea>
+              <div class="inline-row">
+                <select id="customCatSelect" class="select-input" style="flex:1;">
+                  <option value="self-love">Self-Love</option>
+                  <option value="habits">Habit Tracking</option>
+                  <option value="motivation">Motivation</option>
+                  <option value="rest">Rest &amp; Mindfulness</option>
+                </select>
+                <button type="button" class="action-btn" id="addCustomBtn">Add</button>
+              </div>
+              <div class="custom-list" id="customList"></div>
+            </div>
+          </div>
+
+          <div class="drawer-footer">
+            <button type="button" class="action-btn secondary" id="copyEmbedUrlBtn">Copy Notion Embed URL</button>
+            <button type="button" class="action-btn" id="doneSettingsBtn">Done</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Outer Brand Footer (mirroring Indify) -->
+      <footer class="brand-footer" id="brandFooter">
+        <svg class="sakura-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <g fill="currentColor" opacity="0.88">
+            <path d="M16 15 C12 9, 10 4, 16 3 C22 4, 20 9, 16 15 Z" />
+            <path d="M16 15 C20 11, 26 9, 28 14 C27 19, 21 18, 16 15 Z" />
+            <path d="M16 15 C21 18, 25 23, 21 27 C17 28, 16 21, 16 15 Z" />
+            <path d="M16 15 C15 21, 14 28, 10 27 C6 23, 11 18, 16 15 Z" />
+            <path d="M16 15 C11 18, 5 19, 4 14 C6 9, 12 11, 16 15 Z" />
+          </g>
+          <circle cx="16" cy="15.5" r="2.2" fill="var(--outer-bg)" />
+        </svg>
+        <span id="brandText">Soft Weeks</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Curated Quote Library (60 Original, Intimate Editorial Quotes)
+      // ============================================================
+      const BUILT_IN_QUOTES = [
+        // --- Self-Love (18) ---
+        { id: 'sl-01', category: 'self-love', text: 'Your wants are not unreasonable. You want quiet mornings? You want softness? You want room to grow without rushing? You deserve every bit of it.' },
+        { id: 'sl-02', category: 'self-love', text: 'You do not have to earn your rest by reaching exhaustion. Sitting down with a warm mug while the list is still half-full is allowed.' },
+        { id: 'sl-03', category: 'self-love', text: 'Speak to yourself the way you would sit beside a tired friend. Offer water. Lower your voice. Remind yourself that today was enough.' },
+        { id: 'sl-04', category: 'self-love', text: 'You are allowed to take up space even on the days you feel unfinished. Flowers do not apologize for being buds before they open.' },
+        { id: 'sl-05', category: 'self-love', text: 'Forgive yesterday for being heavy. It was only one page, and you are already holding the morning light of a softer one.' },
+        { id: 'sl-06', category: 'self-love', text: 'Being gentle with yourself is not lowering your standards. It is building a home where the best parts of you actually feel safe to stay.' },
+        { id: 'sl-07', category: 'self-love', text: 'Your worth did not shrink because today was slow. You are still whole when you are quiet, still worthy when you are resting.' },
+        { id: 'sl-08', category: 'self-love', text: 'You are allowed to outgrow routines that only worked when you were running on empty. Choose the rhythm that keeps your heart steady.' },
+        { id: 'sl-09', category: 'self-love', text: 'Notice how much kindness you save for everyone else. Pour one small cup of that same patience back into your own hands today.' },
+        { id: 'sl-10', category: 'self-love', text: 'You do not owe the world a rushed version of yourself. Take the time it takes to become someone you genuinely love living as.' },
+        { id: 'sl-11', category: 'self-love', text: 'Give yourself credit for the quiet victories no one clapped for. Getting up, drinking water, and trying again are real acts of care.' },
+        { id: 'sl-12', category: 'self-love', text: 'Softness is not fragility. It takes quiet courage to stay tender, honest, and hopeful in a world that keeps asking you to hurry.' },
+        { id: 'sl-13', category: 'self-love', text: 'You are allowed to change your mind about what feels good for you. Growing means listening closer to your own quiet yes.' },
+        { id: 'sl-14', category: 'self-love', text: 'Love the version of you that is still figuring things out. She is doing the brave work of walking forward without all the answers.' },
+        { id: 'sl-15', category: 'self-love', text: 'Stop grading yourself against seasons you are no longer in. Honor who you are right here, with the energy you actually have.' },
+        { id: 'sl-16', category: 'self-love', text: 'Protect your peace like a small window garden. Not everything deserves a seat in your sunlight, and not every noise needs an answer.' },
+        { id: 'sl-17', category: 'self-love', text: 'On the days you feel behind, place a hand over your chest. You are not late to your own life. You are right on time.' },
+        { id: 'sl-18', category: 'self-love', text: 'You deserve love that does not make you shrink, habits that do not punish you, and days that leave you feeling gently like yourself.' },
+
+        // --- Habit Tracking (16) ---
+        { id: 'ht-01', category: 'habits', text: 'A habit tracker is a mirror of care, never a scoreboard of shame. Every small mark is just a quiet note saying I showed up for myself.' },
+        { id: 'ht-02', category: 'habits', text: 'Missing one day does not erase the garden you have already watered. Just pick up the watering can tomorrow without lecturing yourself.' },
+        { id: 'ht-03', category: 'habits', text: 'Choose consistency over intensity. Five unhurried minutes done honestly will carry you further than an hour you dread starting.' },
+        { id: 'ht-04', category: 'habits', text: 'Tiny daily check-ins build a quiet kind of trust. Each time you keep a small promise to yourself, your mind learns to believe you.' },
+        { id: 'ht-05', category: 'habits', text: 'Make the smallest version of your habit so gentle that even your tired self says yes. One glass of water. Two stretched shoulders. One page.' },
+        { id: 'ht-06', category: 'habits', text: 'Your streaks do not define your worth. Real growth is not never stumbling—it is returning to your rhythm with a little more kindness each time.' },
+        { id: 'ht-07', category: 'habits', text: 'Twelve weeks is not a race to become someone unrecognizable. It is a gentle season to practice showing up for the life you already want.' },
+        { id: 'ht-08', category: 'habits', text: 'Build systems that hold you on low-energy days, not just your brightest mornings. A soft floor matters more than a tall ceiling.' },
+        { id: 'ht-09', category: 'habits', text: 'You are not just ticking boxes on a grid. You are quietly teaching yourself what your mornings feel like when you choose yourself first.' },
+        { id: 'ht-10', category: 'habits', text: 'Progress rarely looks dramatic while it is happening. Roots do their strongest work in the dark, long before the first blossom appears.' },
+        { id: 'ht-11', category: 'habits', text: 'Pair the habit you want with something warm you already love. Discipline lasts longer when it feels less like a chore and more like a ritual.' },
+        { id: 'ht-12', category: 'habits', text: 'Half-done is still done. A ten-minute walk beats waiting for the perfect afternoon that never clears itself on your calendar.' },
+        { id: 'ht-13', category: 'habits', text: 'Look back at how many small boxes you already filled this week. Let the evidence of your effort speak louder than your inner critic.' },
+        { id: 'ht-14', category: 'habits', text: 'Repetition turns effort into rhythm, and rhythm turns intention into home. Keep tending the small things gently.' },
+        { id: 'ht-15', category: 'habits', text: 'If a habit feels too heavy this week, shrink it instead of quitting it. Soft adjustments keep the promise alive.' },
+        { id: 'ht-16', category: 'habits', text: 'Check in with your habits the way you check in on a plant. More light? Less pressure? A little patience? Adjust with love.' },
+
+        // --- Motivation (14) ---
+        { id: 'mv-01', category: 'motivation', text: 'Your progress does not need to be loud or hurried to be meaningful. Quiet, steady steps still carry you all the way across the season.' },
+        { id: 'mv-02', category: 'motivation', text: 'Start before you feel completely ready. Clarity almost never arrives while you are waiting; it meets you halfway after the first small step.' },
+        { id: 'mv-03', category: 'motivation', text: 'Showing up with forty percent energy on a heavy day is a quiet triumph. Do not underestimate the courage of an ordinary beginning.' },
+        { id: 'mv-04', category: 'motivation', text: 'Celebrate the half-finished chapters too. You are allowed to feel proud of yourself before you reach the very last line.' },
+        { id: 'mv-05', category: 'motivation', text: 'You do not have to carry the whole week on your shoulders today. Tend to the hour right in front of you and let the rest wait.' },
+        { id: 'mv-06', category: 'motivation', text: 'Your future self is already grateful for the small, unglamorous thing you chose to do today instead of putting it off.' },
+        { id: 'mv-07', category: 'motivation', text: 'Let curiosity replace pressure. You might be surprised by how much lighter the work feels when you allow yourself to simply try.' },
+        { id: 'mv-08', category: 'motivation', text: 'You are blooming at your own pace. Comparing your first week to someone else’s fourth season only steals the joy from your own soil.' },
+        { id: 'mv-09', category: 'motivation', text: 'Even a slow morning still turns into an afternoon full of possibility. You are always allowed to begin again at 2 p.m.' },
+        { id: 'mv-10', category: 'motivation', text: 'Gentle ambition looks like building a life you actually enjoy waking up inside—not burning yourself out to prove you can.' },
+        { id: 'mv-11', category: 'motivation', text: 'One honest page beats ten blank ones kept for perfection. Give yourself permission to make a rough draft of the day.' },
+        { id: 'mv-12', category: 'motivation', text: 'You have already carried yourself through every difficult day that came before this one. Trust the quiet strength sitting inside your chest.' },
+        { id: 'mv-13', category: 'motivation', text: 'Momentum is shy at first. Invite it in with something simple—clear one corner of your desk, open the document, write one sentence.' },
+        { id: 'mv-14', category: 'motivation', text: 'What is built with patience tends to last. Take your time, stay kind, and keep turning toward the light.' },
+
+        // --- Rest & Mindfulness (12) ---
+        { id: 'rm-01', category: 'rest', text: 'Unclench your jaw. Drop your shoulders away from your ears. Nothing important is lost when you pause for one slow, unhurried breath.' },
+        { id: 'rm-02', category: 'rest', text: 'Let today be enough: the warm drink in your hands, the soft light across the floor, the small ordinary grace of simply being here.' },
+        { id: 'rm-03', category: 'rest', text: 'Rest is not what you get after you finish everything. The list will always be long; your nervous system deserves kindness right now.' },
+        { id: 'rm-04', category: 'rest', text: 'A slow evening is a love letter to tomorrow morning. Dim the lights, close the tabs, and let the day gently set itself down.' },
+        { id: 'rm-05', category: 'rest', text: 'Notice three small lovely things within arm’s reach. Gratitude has a quiet way of turning an ordinary afternoon into a soft place to land.' },
+        { id: 'rm-06', category: 'rest', text: 'Between finishing one task and beginning the next, leave a small doorway of quiet. You were never meant to sprint from morning to night.' },
+        { id: 'rm-07', category: 'rest', text: 'Let your worries drift past like sakura petals on a calm stream. You do not have to chase every thought that crosses your mind.' },
+        { id: 'rm-08', category: 'rest', text: 'You are allowed to close the day with loose ends. Not every question needs an answer before your head touches the pillow.' },
+        { id: 'rm-09', category: 'rest', text: 'Step outside for two minutes if you can. Look at the sky instead of a screen, and remember how wide and unhurried the world really is.' },
+        { id: 'rm-10', category: 'rest', text: 'Soft mornings change the whole temperature of a day. Give yourself ten quiet minutes before letting the noise of the world walk in.' },
+        { id: 'rm-11', category: 'rest', text: 'Drink a glass of water slowly. Notice the quiet sound of the room. Come back home to the moment you are actually living in.' },
+        { id: 'rm-12', category: 'rest', text: 'Peace rarely arrives all at once. It gathers in tiny pauses, deep exhales, and the grace to let a gentle day simply be gentle.' }
+      ];
+
+      const CATEGORY_META = {
+        'all':        { label: 'soft weeks • gentle reminder', eyebrow: '❀ — soft weeks • gentle reminder — ✧' },
+        'self-love':  { label: 'self-love',  eyebrow: '❀ — self-love — ✧' },
+        'habits':     { label: 'habit tracking', eyebrow: '·₊˚❀  habit tracking  ❀˚₊·' },
+        'motivation': { label: 'motivation', eyebrow: '❀ — gentle motivation — ✧' },
+        'rest':       { label: 'rest & mindfulness', eyebrow: '·₊˚❀  rest & mindfulness  ❀˚₊·' },
+        'favorites':  { label: 'favorites', eyebrow: '❀ — saved blooms — ✧' }
+      };
+
+      const VALID_THEMES = ['sakura', 'rose', 'linen', 'lilac', 'minimal'];
+      const VALID_CATS   = ['all', 'self-love', 'habits', 'motivation', 'rest', 'favorites'];
+      const VALID_MODES  = ['daily', '15', '30', '60', '300', 'manual'];
+
+      // ============================================================
+      // 2. Safe Storage Helpers (Iframe / Notion privacy safe)
+      // ============================================================
+      const STORAGE_KEY = 'soft_weeks_quote_widget_v1';
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function safeWriteStorage(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          // Silently ignore blocked third-party iframe storage
+        }
+      }
+
+      // ============================================================
+      // 3. State Initialization (Defaults <- Storage <- URL Query Params)
+      // ============================================================
+      const stored = safeReadStorage();
+      const params = new URLSearchParams(window.location.search);
+
+      function pickValid(val, allowed, fallback) {
+        return (val && allowed.includes(val)) ? val : fallback;
+      }
+
+      const state = {
+        theme: pickValid(params.get('theme'), VALID_THEMES, pickValid(stored.theme, VALID_THEMES, 'sakura')),
+        cat: pickValid(params.get('cat'), VALID_CATS, pickValid(stored.cat, VALID_CATS, 'all')),
+        mode: pickValid(params.get('mode'), VALID_MODES, pickValid(stored.mode, VALID_MODES, '30')),
+        brand: params.has('brand') ? params.get('brand') : (typeof stored.brand === 'string' ? stored.brand : 'Soft Weeks'),
+        credit: params.has('credit') ? params.get('credit') : (typeof stored.credit === 'string' ? stored.credit : 'Soft Weeks · @softweeks'),
+        idle: pickValid(params.get('idle'), ['clean', 'show'], pickValid(stored.idle, ['clean', 'show'], 'show')),
+        favorites: Array.isArray(stored.favorites) ? stored.favorites : [],
+        customQuotes: Array.isArray(stored.customQuotes) ? stored.customQuotes : []
+      };
+
+      function persist() {
+        safeWriteStorage({
+          theme: state.theme,
+          cat: state.cat,
+          mode: state.mode,
+          brand: state.brand,
+          credit: state.credit,
+          idle: state.idle,
+          favorites: state.favorites,
+          customQuotes: state.customQuotes
+        });
+      }
+
+      // ============================================================
+      // 4. DOM References
+      // ============================================================
+      const el = {
+        quoteCard: document.getElementById('quoteCard'),
+        eyebrow: document.getElementById('eyebrow'),
+        quoteText: document.getElementById('quoteText'),
+        verticalCredit: document.getElementById('verticalCredit'),
+        counterText: document.getElementById('counterText'),
+        brandFooter: document.getElementById('brandFooter'),
+        brandText: document.getElementById('brandText'),
+        prevBtn: document.getElementById('prevBtn'),
+        nextBtn: document.getElementById('nextBtn'),
+        shuffleBtn: document.getElementById('shuffleBtn'),
+        favBtn: document.getElementById('favBtn'),
+        favIcon: document.getElementById('favIcon'),
+        copyBtn: document.getElementById('copyBtn'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        playPauseIcon: document.getElementById('playPauseIcon'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        doneSettingsBtn: document.getElementById('doneSettingsBtn'),
+        settingsDrawer: document.getElementById('settingsDrawer'),
+        progressRail: document.getElementById('progressRail'),
+        progressFill: document.getElementById('progressFill'),
+        miniToast: document.getElementById('miniToast'),
+        themeSwatches: document.getElementById('themeSwatches'),
+        categoryChips: document.getElementById('categoryChips'),
+        modeSelect: document.getElementById('modeSelect'),
+        brandInput: document.getElementById('brandInput'),
+        creditInput: document.getElementById('creditInput'),
+        idleControlsCheck: document.getElementById('idleControlsCheck'),
+        customQuoteInput: document.getElementById('customQuoteInput'),
+        customCatSelect: document.getElementById('customCatSelect'),
+        addCustomBtn: document.getElementById('addCustomBtn'),
+        customList: document.getElementById('customList'),
+        copyEmbedUrlBtn: document.getElementById('copyEmbedUrlBtn')
+      };
+
+      // ============================================================
+      // 5. Quote List & Indexing
+      // ============================================================
+      function getAllQuotes() {
+        return [...state.customQuotes, ...BUILT_IN_QUOTES];
+      }
+
+      function getFilteredQuotes() {
+        const all = getAllQuotes();
+        if (state.cat === 'all') return all;
+        if (state.cat === 'favorites') return all.filter(q => state.favorites.includes(q.id));
+        return all.filter(q => q.category === state.cat);
+      }
+
+      function getDailyIndex(length) {
+        if (length <= 0) return 0;
+        const now = new Date();
+        const seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+        // Simple deterministic hash
+        let h = seed;
+        h = ((h >> 16) ^ h) * 0x45d9f3b;
+        h = ((h >> 16) ^ h) * 0x45d9f3b;
+        h = (h >> 16) ^ h;
+        return Math.abs(h) % length;
+      }
+
+      let currentIndex = 0;
+      let isPaused = false;
+      let elapsedMs = 0;
+      let lastFrameTime = performance.now();
+      let toastTimer = null;
+
+      function isAutoMode() {
+        return ['15', '30', '60', '300'].includes(state.mode);
+      }
+
+      function getIntervalMs() {
+        return isAutoMode() ? parseInt(state.mode, 10) * 1000 : 0;
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function showToast(msg) {
+        el.miniToast.textContent = msg;
+        el.miniToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.miniToast.classList.remove('show'), 1900);
+      }
+
+      // ============================================================
+      // 6. Rendering
+      // ============================================================
+      function applyThemeAndBrand() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        el.quoteCard.classList.toggle('idle-clean', state.idle === 'clean');
+        el.quoteCard.classList.toggle('idle-show', state.idle === 'show');
+
+        const brandTrim = (state.brand || '').trim();
+        if (brandTrim) {
+          el.brandFooter.style.display = 'flex';
+          el.brandText.textContent = brandTrim;
+        } else {
+          el.brandFooter.style.display = 'none';
+        }
+      }
+
+      function updatePlayPauseUI() {
+        const auto = isAutoMode();
+        const active = auto && !isPaused;
+        el.playPauseBtn.style.opacity = auto ? '1' : '0.45';
+        el.playPauseIcon.innerHTML = active
+          ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+          : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+        el.progressRail.classList.toggle('is-hidden', !auto);
+      }
+
+      function updateFavUI(quote) {
+        const fav = quote && state.favorites.includes(quote.id);
+        el.favBtn.classList.toggle('is-fav', Boolean(fav));
+        el.favIcon.setAttribute('fill', fav ? 'currentColor' : 'none');
+      }
+
+      function renderQuote(animate = false) {
+        const list = getFilteredQuotes();
+
+        const doUpdate = () => {
+          if (list.length === 0) {
+            el.eyebrow.textContent = CATEGORY_META[state.cat]?.eyebrow || '❀ — soft weeks — ✧';
+            el.quoteText.textContent = 'No favorite quotes saved yet. Hover over any quote and tap the heart to keep it close.';
+            el.counterText.textContent = '00 / 00';
+            el.verticalCredit.textContent = state.credit.trim() || '';
+            updateFavUI(null);
+            return;
+          }
+
+          if (currentIndex >= list.length) currentIndex = 0;
+          if (currentIndex < 0) currentIndex = list.length - 1;
+
+          const q = list[currentIndex];
+          const catInfo = CATEGORY_META[q.category] || CATEGORY_META['all'];
+          el.eyebrow.textContent = catInfo.eyebrow;
+          el.quoteText.textContent = q.text;
+          el.counterText.textContent = `${pad2(currentIndex + 1)} / ${pad2(list.length)}`;
+
+          // Vertical rotated credit + live index
+          const creditBase = (state.credit || '').trim();
+          const idxLabel = `${pad2(currentIndex + 1)} of ${pad2(list.length)}`;
+          el.verticalCredit.textContent = creditBase ? `${creditBase} · ${idxLabel}` : idxLabel;
+
+          updateFavUI(q);
+        };
+
+        if (!animate) {
+          doUpdate();
+          return;
+        }
+
+        el.quoteText.classList.add('is-transitioning');
+        setTimeout(() => {
+          doUpdate();
+          requestAnimationFrame(() => {
+            el.quoteText.classList.remove('is-transitioning');
+          });
+        }, 200);
+      }
+
+      function syncSettingsUI() {
+        // Theme swatches
+        el.themeSwatches.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.theme === state.theme);
+        });
+        // Category chips
+        const totalAll = getAllQuotes().length;
+        el.categoryChips.querySelectorAll('.chip-btn').forEach(btn => {
+          if (btn.dataset.cat === 'all') btn.textContent = `All (${totalAll})`;
+          btn.classList.toggle('active', btn.dataset.cat === state.cat);
+        });
+        // Controls
+        el.modeSelect.value = state.mode;
+        el.brandInput.value = state.brand;
+        el.creditInput.value = state.credit;
+        el.idleControlsCheck.checked = state.idle === 'clean';
+        renderCustomList();
+      }
+
+      function renderCustomList() {
+        if (state.customQuotes.length === 0) {
+          el.customList.innerHTML = '';
+          return;
+        }
+        el.customList.innerHTML = state.customQuotes.map(q => `
+          <div class="custom-item">
+            <span>${escapeHtml(q.text)}</span>
+            <button type="button" class="custom-item-del" data-del-id="${q.id}" title="Delete">&times;</button>
+          </div>
+        `).join('');
+
+        el.customList.querySelectorAll('.custom-item-del').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delId;
+            state.customQuotes = state.customQuotes.filter(item => item.id !== id);
+            state.favorites = state.favorites.filter(fid => fid !== id);
+            persist();
+            renderCustomList();
+            syncSettingsUI();
+            renderQuote(false);
+            showToast('Removed');
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      // ============================================================
+      // 7. Actions
+      // ============================================================
+      function goNext() {
+        const list = getFilteredQuotes();
+        if (list.length <= 1) return;
+        currentIndex = (currentIndex + 1) % list.length;
+        elapsedMs = 0;
+        renderQuote(true);
+      }
+
+      function goPrev() {
+        const list = getFilteredQuotes();
+        if (list.length <= 1) return;
+        currentIndex = (currentIndex - 1 + list.length) % list.length;
+        elapsedMs = 0;
+        renderQuote(true);
+      }
+
+      function shuffleQuote() {
+        const list = getFilteredQuotes();
+        if (list.length <= 1) return;
+        let next = currentIndex;
+        while (next === currentIndex) {
+          next = Math.floor(Math.random() * list.length);
+        }
+        currentIndex = next;
+        elapsedMs = 0;
+        renderQuote(true);
+      }
+
+      function togglePlayPause() {
+        if (!isAutoMode()) {
+          state.mode = '30';
+          isPaused = false;
+          persist();
+          syncSettingsUI();
+          updatePlayPauseUI();
+          showToast('Auto-cycle 30s ❀');
+          return;
+        }
+        isPaused = !isPaused;
+        updatePlayPauseUI();
+      }
+
+      function toggleFavorite() {
+        const list = getFilteredQuotes();
+        if (list.length === 0) return;
+        const q = list[currentIndex];
+        const idx = state.favorites.indexOf(q.id);
+        if (idx === -1) {
+          state.favorites.push(q.id);
+          showToast('Saved ❀');
+        } else {
+          state.favorites.splice(idx, 1);
+          showToast('Removed');
+        }
+        persist();
+        if (state.cat === 'favorites' && idx !== -1) {
+          renderQuote(true);
+        } else {
+          updateFavUI(q);
+        }
+      }
+
+      function copyTextSafe(text, toastMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(toastMsg);
+        } catch (err) {
+          showToast('Press Ctrl+C to copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copyCurrentQuote() {
+        const list = getFilteredQuotes();
+        if (list.length === 0) return;
+        const q = list[currentIndex];
+        copyTextSafe(q.text, 'Copied ❀');
+      }
+
+      function copyEmbedUrl() {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('theme', state.theme);
+        url.searchParams.set('mode', state.mode);
+        url.searchParams.set('cat', state.cat);
+        url.searchParams.set('brand', state.brand);
+        url.searchParams.set('credit', state.credit);
+        url.searchParams.set('idle', state.idle);
+        copyTextSafe(url.toString(), 'Embed URL copied ❀');
+      }
+
+      function openSettings() {
+        syncSettingsUI();
+        el.settingsDrawer.classList.add('open');
+      }
+
+      function closeSettings() {
+        el.settingsDrawer.classList.remove('open');
+      }
+
+      // ============================================================
+      // 8. Auto-Cycle Animation Loop
+      // ============================================================
+      function tick(now) {
+        const dt = now - lastFrameTime;
+        lastFrameTime = now;
+
+        const list = getFilteredQuotes();
+        const intervalMs = getIntervalMs();
+
+        if (isAutoMode() && !isPaused && !el.settingsDrawer.classList.contains('open') && list.length > 1) {
+          elapsedMs += dt;
+          if (elapsedMs >= intervalMs) {
+            elapsedMs = 0;
+            currentIndex = (currentIndex + 1) % list.length;
+            renderQuote(true);
+          }
+          const pct = Math.min(100, (elapsedMs / intervalMs) * 100);
+          el.progressFill.style.width = `${pct.toFixed(2)}%`;
+        } else if (!isAutoMode()) {
+          el.progressFill.style.width = '0%';
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 9. Event Listeners
+      // ============================================================
+      el.prevBtn.addEventListener('click', goPrev);
+      el.nextBtn.addEventListener('click', goNext);
+      el.shuffleBtn.addEventListener('click', shuffleQuote);
+      el.favBtn.addEventListener('click', toggleFavorite);
+      el.copyBtn.addEventListener('click', copyCurrentQuote);
+      el.playPauseBtn.addEventListener('click', togglePlayPause);
+      el.settingsBtn.addEventListener('click', openSettings);
+      el.closeSettingsBtn.addEventListener('click', closeSettings);
+      el.doneSettingsBtn.addEventListener('click', closeSettings);
+
+      el.themeSwatches.addEventListener('click', (e) => {
+        const btn = e.target.closest('.swatch-btn');
+        if (!btn) return;
+        state.theme = btn.dataset.theme;
+        persist();
+        applyThemeAndBrand();
+        syncSettingsUI();
+      });
+
+      el.categoryChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.cat = btn.dataset.cat;
+        const list = getFilteredQuotes();
+        currentIndex = (state.mode === 'daily') ? getDailyIndex(list.length) : 0;
+        elapsedMs = 0;
+        persist();
+        syncSettingsUI();
+        renderQuote(true);
+      });
+
+      el.modeSelect.addEventListener('change', (e) => {
+        state.mode = e.target.value;
+        isPaused = false;
+        elapsedMs = 0;
+        if (state.mode === 'daily') {
+          currentIndex = getDailyIndex(getFilteredQuotes().length);
+          renderQuote(true);
+        }
+        persist();
+        updatePlayPauseUI();
+      });
+
+      el.brandInput.addEventListener('input', (e) => {
+        state.brand = e.target.value;
+        persist();
+        applyThemeAndBrand();
+      });
+
+      el.creditInput.addEventListener('input', (e) => {
+        state.credit = e.target.value;
+        persist();
+        renderQuote(false);
+      });
+
+      el.idleControlsCheck.addEventListener('change', (e) => {
+        state.idle = e.target.checked ? 'clean' : 'show';
+        persist();
+        applyThemeAndBrand();
+      });
+
+      el.addCustomBtn.addEventListener('click', () => {
+        const text = el.customQuoteInput.value.trim();
+        if (!text) return;
+        const category = el.customCatSelect.value;
+        const newQuote = { id: `custom-${Date.now()}`, category, text };
+        state.customQuotes.unshift(newQuote);
+        el.customQuoteInput.value = '';
+        persist();
+        syncSettingsUI();
+        currentIndex = 0;
+        elapsedMs = 0;
+        renderQuote(true);
+        showToast('Quote added ❀');
+      });
+
+      el.copyEmbedUrlBtn.addEventListener('click', copyEmbedUrl);
+
+      // Keyboard shortcuts when widget is focused
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+          if (e.key === 'Escape') closeSettings();
+          return;
+        }
+        if (e.key === 'Escape' && el.settingsDrawer.classList.contains('open')) {
+          closeSettings();
+        } else if (e.key === 'ArrowRight') {
+          goNext();
+        } else if (e.key === 'ArrowLeft') {
+          goPrev();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlayPause();
+        } else if (e.key === 'r' || e.key === 'R') {
+          shuffleQuote();
+        } else if (e.key === 'c' || e.key === 'C') {
+          copyCurrentQuote();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFavorite();
+        }
+      });
+
+      // ============================================================
+      // 10. Initial Boot
+      // ============================================================
+      const initialList = getFilteredQuotes();
+      currentIndex = (state.mode === 'daily') ? getDailyIndex(initialList.length) : 0;
+      applyThemeAndBrand();
+      updatePlayPauseUI();
+      renderQuote(false);
+      lastFrameTime = performance.now();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

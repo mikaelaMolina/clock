@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Weeks — Worry Release</title>
+  <!-- Symmetrical 5-petal sakura favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23E8A4B8'%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(288 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.1' fill='%23B85D78'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Lora (editorial serif) + DM Sans (quiet UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. Five Coordinated Soft Weeks Themes
+       ============================================================ */
+    :root,
+    [data-theme="sakura"] {
+      --frame: #F7DAE2;
+      --card: #FFFAFA;
+      --border: rgba(184, 93, 120, 0.16);
+      --accent: #B85D78;
+      --accent-dark: #A64E69;
+      --accent-light: #C96D88;
+      --accent-soft: #F3D9E2;
+      --ink: #463139;
+      --muted: #8E737D;
+      --petal: #E4A2B6;
+      --drawer: rgba(255, 250, 250, 0.90);
+      --shadow: 0 18px 48px -18px rgba(140, 74, 96, 0.22), 0 2px 8px rgba(140, 74, 96, 0.06);
+      --sun-glow: rgba(255, 232, 214, 0.62);
+    }
+
+    [data-theme="berry"] {
+      --frame: #EED4DF;
+      --card: #FFF9FB;
+      --border: rgba(158, 64, 98, 0.16);
+      --accent: #9E4062;
+      --accent-dark: #873251;
+      --accent-light: #B85579;
+      --accent-soft: #EED2DD;
+      --ink: #3E242E;
+      --muted: #866170;
+      --petal: #D188A2;
+      --drawer: rgba(255, 249, 251, 0.91);
+      --shadow: 0 18px 48px -18px rgba(120, 50, 78, 0.22), 0 2px 8px rgba(120, 50, 78, 0.06);
+      --sun-glow: rgba(249, 224, 216, 0.56);
+    }
+
+    [data-theme="linen"] {
+      --frame: #EFE6DB;
+      --card: #FCF9F5;
+      --border: rgba(140, 107, 87, 0.17);
+      --accent: #8C6B57;
+      --accent-dark: #755745;
+      --accent-light: #A6826C;
+      --accent-soft: #EAE0D5;
+      --ink: #3D332B;
+      --muted: #857468;
+      --petal: #C5A894;
+      --drawer: rgba(252, 249, 245, 0.91);
+      --shadow: 0 18px 48px -18px rgba(110, 86, 68, 0.18), 0 2px 8px rgba(110, 86, 68, 0.06);
+      --sun-glow: rgba(255, 238, 212, 0.60);
+    }
+
+    [data-theme="lilac"] {
+      --frame: #E8DDF2;
+      --card: #FCFAFF;
+      --border: rgba(124, 92, 163, 0.17);
+      --accent: #7C5CA3;
+      --accent-dark: #674A8C;
+      --accent-light: #9374BA;
+      --accent-soft: #E8DDF3;
+      --ink: #362C46;
+      --muted: #7C6D92;
+      --petal: #B59ED3;
+      --drawer: rgba(252, 250, 255, 0.91);
+      --shadow: 0 18px 48px -18px rgba(96, 72, 134, 0.20), 0 2px 8px rgba(96, 72, 134, 0.06);
+      --sun-glow: rgba(242, 228, 255, 0.56);
+    }
+
+    [data-theme="minimal"] {
+      --frame: #F1EEF0;
+      --card: #FFFFFF;
+      --border: rgba(94, 85, 89, 0.15);
+      --accent: #5E5559;
+      --accent-dark: #494145;
+      --accent-light: #766C70;
+      --accent-soft: #ECE9EB;
+      --ink: #2C2729;
+      --muted: #7D7478;
+      --petal: #ACA2A6;
+      --drawer: rgba(255, 255, 255, 0.92);
+      --shadow: 0 18px 48px -18px rgba(70, 62, 66, 0.14), 0 2px 8px rgba(70, 62, 66, 0.05);
+      --sun-glow: rgba(245, 240, 236, 0.55);
+    }
+
+    /* ============================================================
+       2. Reset & Zero-Scrollbar Full-Viewport Frame
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--frame);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Analog film-grain overlay (128x128 tile painted once by JS) */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      mix-blend-mode: overlay;
+      background-repeat: repeat;
+    }
+
+    .outer-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3.8vmin, 28px) clamp(26px, 5.2vmin, 42px) clamp(10px, 2.4vmin, 14px);
+    }
+
+    /* Vertical Rotated Right-Margin Credit */
+    .vertical-credit {
+      position: fixed;
+      right: clamp(7px, 1.5vmin, 13px);
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      opacity: 0.62;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ============================================================
+       3. Editorial Stationery Card & Canvas
+       ============================================================ */
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 760px;
+      max-height: 560px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.45s ease, border-color 0.4s ease;
+    }
+
+    /* Warm sunlit vignette in upper-right for luxury paper idle state */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 65% at 88% 8%, var(--sun-glow) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 70% at 15% 95%, rgba(247, 218, 226, 0.24) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    .card.is-cutscene::before {
+      opacity: 0;
+    }
+
+    /* Full-bleed HiDPI Canvas (idle bokeh + 7-act cosmic cutscene) */
+    .cosmos-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Hover-Only Top-Right Toolbar */
+    .hover-toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 30;
+    }
+
+    .card:hover .hover-toolbar,
+    .card:focus-within .hover-toolbar,
+    .card.drawer-open .hover-toolbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hover-toolbar {
+        opacity: 0.55;
+        transform: translateY(0);
+      }
+    }
+
+    .tool-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 93, 120, 0.12);
+      background: rgba(255, 250, 250, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .tool-btn:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--accent-soft);
+    }
+
+    .card.is-dark-sky .tool-btn {
+      background: rgba(20, 15, 34, 0.42);
+      border-color: rgba(255, 245, 248, 0.18);
+      color: rgba(255, 245, 248, 0.78);
+    }
+
+    .card.is-dark-sky .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .tool-btn.is-active {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+    }
+
+    .tool-btn.is-playback-only {
+      display: none;
+    }
+
+    .card.is-cutscene .tool-btn.is-playback-only {
+      display: inline-flex;
+    }
+
+    .tool-btn:active {
+      transform: scale(0.92);
+    }
+
+    .tool-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       4. Idle & Completion Views
+       ============================================================ */
+    .stage-layer {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(20px, 5vmin, 42px) clamp(24px, 6.5vmin, 56px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-layer.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      transform: translateY(8px);
+    }
+
+    .eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(9.5px, 1.75vmin, 11px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: lowercase;
+      color: var(--muted);
+      margin-bottom: clamp(8px, 2vmin, 14px);
+      user-select: none;
+    }
+
+    .headline {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.25rem, 3.8vmin, 1.78rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin-bottom: clamp(14px, 3.4vmin, 26px);
+      max-width: 92%;
+    }
+
+    /* Borderless Stationery Textarea */
+    .textarea-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin-bottom: clamp(12px, 2.6vmin, 18px);
+    }
+
+    .worry-input {
+      width: 100%;
+      min-height: 46px;
+      max-height: 140px;
+      resize: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.02rem, 2.9vmin, 1.26rem);
+      font-weight: 400;
+      line-height: 1.6;
+      text-align: center;
+      padding: 6px 10px 11px;
+      outline: none;
+      overflow-y: auto;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .worry-input::placeholder {
+      color: var(--muted);
+      opacity: 0.58;
+      font-style: italic;
+    }
+
+    .worry-input:focus {
+      border-bottom-color: var(--accent);
+      box-shadow: 0 3px 12px -6px var(--accent);
+    }
+
+    .worry-input.is-nudge {
+      animation: hairlineNudge 0.6s ease;
+    }
+
+    @keyframes hairlineNudge {
+      0%, 100% { border-bottom-color: var(--border); }
+      45% { border-bottom-color: var(--accent); }
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 2px;
+      bottom: -17px;
+      font-size: 9.5px;
+      color: var(--muted);
+      opacity: 0;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.25s ease;
+    }
+
+    .char-counter.is-visible {
+      opacity: 0.72;
+    }
+
+    /* Optional Delicate Mood Chips */
+    .mood-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(16px, 3.6vmin, 26px);
+    }
+
+    .mood-chip {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .mood-chip:hover {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Primary Tactile Rose Gradient Pill */
+    .primary-pill {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-dark) 100%);
+      color: #FFFAFA;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(12px, 2.2vmin, 13.5px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 10px 26px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px -8px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .primary-pill:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.04);
+      box-shadow: 0 11px 26px -8px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .primary-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .secondary-link {
+      margin-top: clamp(9px, 2vmin, 13px);
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      opacity: 0.78;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      padding: 2px 6px;
+      transition: opacity 0.2s ease;
+    }
+
+    .secondary-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .privacy-note {
+      margin-top: clamp(8px, 1.8vmin, 12px);
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0.7;
+      letter-spacing: 0.01em;
+    }
+
+    /* Completion View */
+    .closing-quote {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.12rem, 3.3vmin, 1.48rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.5;
+      max-width: 82%;
+      margin-bottom: clamp(18px, 4vmin, 28px);
+    }
+
+    .closing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hairline-pill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11.5px, 2.1vmin, 13px);
+      font-weight: 500;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hairline-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    /* ============================================================
+       5. Indie Film Subtitle Captions (Bottom Third Scrim)
+       ============================================================ */
+    .caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(28px, 8vmin, 64px) clamp(24px, 6vmin, 48px) clamp(18px, 4vmin, 30px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .card.is-cutscene .caption-layer {
+      opacity: 1;
+    }
+
+    /* Borderless feathered radial readability scrim */
+    .caption-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 90% 95% at 50% 100%, rgba(12, 9, 22, 0.48) 0%, transparent 72%);
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+
+    .card.is-dark-sky .caption-scrim {
+      opacity: 1;
+    }
+
+    .caption-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(0.98rem, 2.8vmin, 1.24rem);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      text-align: center;
+      max-width: 82%;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(7px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease, text-shadow 0.6s ease;
+    }
+
+    .caption-text.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.is-dark-sky .caption-text {
+      color: rgba(255, 248, 250, 0.96);
+      text-shadow: 0 2px 18px rgba(8, 5, 18, 0.8);
+    }
+
+    /* ============================================================
+       6. Scrubbable 2px Luminous Progress Bar (Bottom Inner Edge)
+       ============================================================ */
+    .progress-hit {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 14px;
+      z-index: 22;
+      display: flex;
+      align-items: flex-end;
+      cursor: default;
+    }
+
+    .card.is-cutscene .progress-hit {
+      cursor: pointer;
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      overflow: hidden;
+      transition: height 0.18s ease, background-color 0.4s ease;
+    }
+
+    .card.is-cutscene .progress-rail {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .card.is-cutscene .progress-hit:hover .progress-rail {
+      height: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      transition: width 0.08s linear;
+    }
+
+    .card.is-dark-sky .progress-fill {
+      background: linear-gradient(90deg, rgba(242, 204, 218, 0.72), #FFF7EA);
+      box-shadow: 0 0 8px rgba(255, 232, 224, 0.65);
+    }
+
+    /* ============================================================
+       7. Frosted In-Card Settings Drawer
+       ============================================================ */
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 22, 34, 0.16);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 92%);
+      background: var(--drawer);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-left: 1px solid var(--border);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 18px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .settings-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 14px 2px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .drawer-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: var(--accent-soft);
+      border-radius: 999px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-label {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 9.5px;
+      padding: 2px;
+    }
+
+    .swatch-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-btn.active {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .swatch-btn.active .swatch-circle {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .reset-link {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      align-self: flex-start;
+      padding: 0;
+    }
+
+    .reset-link:hover {
+      color: var(--accent);
+    }
+
+    .drawer-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-url-btn {
+      width: 100%;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+
+    .copy-url-btn:hover {
+      opacity: 0.92;
+    }
+
+    .toast-inline {
+      font-size: 10px;
+      color: var(--accent);
+      text-align: center;
+      min-height: 13px;
+    }
+
+    /* Outer Footer */
+    .brand-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: clamp(7px, 1.8vmin, 11px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      opacity: 0.88;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .sakura-icon {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    @media (max-height: 360px) {
+      .stage-layer {
+        padding: 14px 24px;
+      }
+      .headline {
+        margin-bottom: 10px;
+      }
+      .mood-row {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Analog Film-Grain Overlay -->
+  <div class="grain-overlay" id="grainOverlay" aria-hidden="true"></div>
+
+  <div class="outer-frame">
+    <!-- Vertical Rotated Right-Margin Credit -->
+    <div class="vertical-credit" id="verticalCredit">Soft Weeks · @softweeks · 0 released</div>
+
+    <!-- Centered Editorial Stationery Card -->
+    <main class="card" id="card" aria-label="Soft Weeks Worry Release Widget" tabindex="0">
+
+      <!-- Full-bleed Painterly HiDPI Canvas -->
+      <canvas class="cosmos-canvas" id="cosmosCanvas" aria-hidden="true"></canvas>
+
+      <!-- Hover-Only Top-Right Toolbar -->
+      <div class="hover-toolbar" role="toolbar" aria-label="Widget actions">
+        <button type="button" class="tool-btn" id="soundBtn" title="Toggle ambient sound (M)" aria-label="Toggle ambient sound">
+          <svg id="soundIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="tool-btn is-playback-only" id="playPauseBtn" title="Play / Pause (Space)" aria-label="Play or pause cutscene">
+          <svg id="playPauseIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+        <button type="button" class="tool-btn is-playback-only" id="skipBtn" title="Skip to end" aria-label="Skip to end">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+        <button type="button" class="tool-btn" id="settingsBtn" title="Settings" aria-label="Open settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- STATE 1: Luxury Stationery Idle Screen -->
+      <section class="stage-layer" id="idleView" aria-label="Write a worry to release">
+        <p class="eyebrow">— a quiet place to let go —</p>
+        <h1 class="headline">What’s weighing on you right now?</h1>
+
+        <div class="textarea-wrap">
+          <textarea
+            id="worryInput"
+            class="worry-input"
+            rows="1"
+            maxlength="280"
+            placeholder="Write it down, then watch it dissolve into the quiet…"
+            aria-label="Your worry"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <span class="char-counter" id="charCounter">0 / 280</span>
+        </div>
+
+        <div class="mood-row" aria-label="Optional gentle prompts">
+          <button type="button" class="mood-chip" data-prompt="My mind won’t stop replaying what could go wrong">overthinking</button>
+          <button type="button" class="mood-chip" data-prompt="I don’t know how things are going to work out">uncertainty</button>
+          <button type="button" class="mood-chip" data-prompt="I feel like I’m falling behind and not doing enough">not enough</button>
+        </div>
+
+        <button type="button" class="primary-pill" id="releaseBtn">
+          <span>Release to the sky</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.1 9.9L22 12L14.1 14.1L12 22L9.9 14.1L2 12L9.9 9.9L12 2Z" />
+          </svg>
+        </button>
+
+        <button type="button" class="secondary-link" id="previewSkyBtn">Preview the night sky</button>
+        <p class="privacy-note">Nothing you write is ever saved or sent anywhere.</p>
+      </section>
+
+      <!-- STATE 2: Cinematic Captions (Bottom Third Feathered Scrim) -->
+      <div class="caption-layer" aria-live="polite">
+        <div class="caption-scrim"></div>
+        <p class="caption-text" id="captionText"></p>
+      </div>
+
+      <!-- STATE 3: Calm Completion Screen -->
+      <section class="stage-layer is-hidden" id="closingView" aria-label="Released into the vast quiet">
+        <p class="eyebrow">— released into the vast quiet —</p>
+        <p class="closing-quote" id="closingQuote">Whatever comes next, it will pass — and you are allowed to breathe until it does.</p>
+        <div class="closing-actions">
+          <button type="button" class="primary-pill" id="anotherBtn">Release another</button>
+          <button type="button" class="hairline-pill" id="watchAgainBtn">Watch again</button>
+        </div>
+      </section>
+
+      <!-- Scrubbable 2px Luminous Progress Bar -->
+      <div class="progress-hit" id="progressHit" title="Click to gently scrub timeline">
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Frosted In-Card Settings Drawer -->
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <aside class="settings-drawer" id="settingsDrawer" role="dialog" aria-modal="true" aria-label="Settings">
+        <div class="drawer-head">
+          <span class="drawer-title">Settings</span>
+          <button type="button" class="tool-btn" id="closeSettingsBtn" aria-label="Close settings" style="width:26px;height:26px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="field-group">
+            <span class="field-label">Theme Palette</span>
+            <div class="swatch-row" id="themeSwatches">
+              <button type="button" class="swatch-btn" data-theme="sakura"><span class="swatch-circle" style="background:linear-gradient(135deg,#F7DAE2 50%,#B85D78 50%);"></span><span>Sakura</span></button>
+              <button type="button" class="swatch-btn" data-theme="berry"><span class="swatch-circle" style="background:linear-gradient(135deg,#EED4DF 50%,#9E4062 50%);"></span><span>Berry</span></button>
+              <button type="button" class="swatch-btn" data-theme="linen"><span class="swatch-circle" style="background:linear-gradient(135deg,#EFE6DB 50%,#8C6B57 50%);"></span><span>Linen</span></button>
+              <button type="button" class="swatch-btn" data-theme="lilac"><span class="swatch-circle" style="background:linear-gradient(135deg,#E8DDF2 50%,#7C5CA3 50%);"></span><span>Lilac</span></button>
+              <button type="button" class="swatch-btn" data-theme="minimal"><span class="swatch-circle" style="background:linear-gradient(135deg,#F1EEF0 50%,#5E5559 50%);"></span><span>Minimal</span></button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Pacing</span>
+            <div class="chip-row" id="speedChips">
+              <button type="button" class="chip-btn" data-speed="gentle">Gentle (~46s)</button>
+              <button type="button" class="chip-btn" data-speed="short">Short (~24s)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Motion</span>
+            <div class="chip-row" id="motionChips">
+              <button type="button" class="chip-btn" data-motion="cinematic">Cinematic</button>
+              <button type="button" class="chip-btn" data-motion="calm">Calm (Reduced)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Ambient Sound</span>
+            <label class="toggle-row">
+              <input type="checkbox" id="soundToggleCheck" />
+              <span>Warm Dmaj9 pad &amp; stardust chimes</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="brandInput">Footer Brand Text</label>
+            <input type="text" id="brandInput" class="text-input" maxlength="36" placeholder="Soft Weeks" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="creditInput">Vertical Edge Credit</label>
+            <input type="text" id="creditInput" class="text-input" maxlength="44" placeholder="Soft Weeks · @softweeks" />
+          </div>
+
+          <button type="button" class="reset-link" id="resetCountBtn">Reset release counter</button>
+        </div>
+
+        <div class="drawer-foot">
+          <button type="button" class="copy-url-btn" id="copyUrlBtn">Copy Notion Embed URL</button>
+          <span class="toast-inline" id="drawerToast" role="status" aria-live="polite"></span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Centered Footer -->
+    <footer class="brand-footer">
+      <svg class="sakura-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="var(--petal)">
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(72 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(144 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(216 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(288 12 12)" />
+        </g>
+        <circle cx="12" cy="12" r="2.1" fill="var(--accent)" />
+      </svg>
+      <span id="brandText">Soft Weeks</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Themes, Quotes & 7-Act Caption Script
+      // ============================================================
+      const THEME_PALETTES = {
+        sakura: {
+          card: [255, 250, 250], dusk: [232, 198, 210], mauve: [110, 74, 102],
+          zenith: [18, 13, 34], deep: [9, 7, 20], dawn: [252, 232, 238],
+          nebulaA: [228, 146, 178], nebulaB: [158, 132, 214], nebulaC: [246, 214, 172],
+          aurora: [238, 168, 196], planetA: '#DFB9C5', planetB: '#A48CA8', planetC: '#EEDCC8',
+          stardust: ['#FFF7FA', '#F7D2DF', '#F8E3C6', '#E4D8F6']
+        },
+        berry: {
+          card: [255, 249, 251], dusk: [224, 184, 202], mauve: [104, 58, 86],
+          zenith: [22, 11, 28], deep: [11, 6, 16], dawn: [248, 224, 234],
+          nebulaA: [212, 118, 154], nebulaB: [148, 108, 186], nebulaC: [242, 202, 168],
+          aurora: [224, 142, 174], planetA: '#D5A6B8', planetB: '#926B8A', planetC: '#ECD4C6',
+          stardust: ['#FFF7FA', '#F0C0D2', '#F4DCC2', '#DEC9F0']
+        },
+        linen: {
+          card: [252, 249, 245], dusk: [224, 208, 194], mauve: [102, 86, 84],
+          zenith: [19, 17, 30], deep: [10, 9, 18], dawn: [249, 239, 228],
+          nebulaA: [222, 190, 156], nebulaB: [144, 154, 196], nebulaC: [248, 226, 188],
+          aurora: [230, 204, 176], planetA: '#DFCCB8', planetB: '#9E938C', planetC: '#F2E5D4',
+          stardust: ['#FFFCF6', '#EFE0CE', '#E6D4BC', '#DDE2F2']
+        },
+        lilac: {
+          card: [252, 250, 255], dusk: [216, 202, 234], mauve: [84, 66, 120],
+          zenith: [16, 12, 36], deep: [8, 6, 22], dawn: [240, 232, 252],
+          nebulaA: [184, 152, 232], nebulaB: [216, 164, 212], nebulaC: [228, 218, 250],
+          aurora: [196, 172, 238], planetA: '#CBBDE2', planetB: '#8978AD', planetC: '#ECE4F8',
+          stardust: ['#FCF9FF', '#E2D4F8', '#F4D8EE', '#D8E6FF']
+        },
+        minimal: {
+          card: [255, 255, 255], dusk: [214, 214, 224], mauve: [74, 76, 94],
+          zenith: [14, 16, 28], deep: [7, 8, 16], dawn: [244, 245, 248],
+          nebulaA: [176, 190, 218], nebulaB: [192, 184, 214], nebulaC: [238, 230, 216],
+          aurora: [192, 204, 224], planetA: '#CFCFD8', planetB: '#8A8B98', planetC: '#EBEAE6',
+          stardust: ['#FFFFFF', '#E6E8F0', '#F0E8DC', '#DDE4F0']
+        }
+      };
+
+      const CLOSING_QUOTES = [
+        'Whatever comes next, it will pass — and you are allowed to breathe until it does.',
+        'The sky has room for everything you could not finish carrying today.',
+        'You are allowed to set this down before it is completely solved.',
+        'Even the loudest storm is just weather moving through a much wider sky.',
+        'Nothing heavy stays the same size once you give it air and distance.',
+        'Rest is not giving up on tomorrow; it is letting tonight be gentle.',
+        'Somewhere out there, a billion quiet stars are shining without hurrying.',
+        'You made room for softer things simply by exhaling.'
+      ];
+
+      const ACTS = [
+        { from: 0.015, to: 0.145, text: 'You don’t have to hold it this tightly.' },
+        { from: 0.175, to: 0.305, text: 'Notice how the air gets quieter the higher you go.' },
+        { from: 0.335, to: 0.485, text: 'Every worry you’ve ever carried lives on a quiet blue marble.' },
+        { from: 0.515, to: 0.655, text: 'And still, the sky keeps opening wider.' },
+        { from: 0.685, to: 0.825, text: 'A hundred billion stars. An ocean of quiet time.' },
+        { from: 0.848, to: 0.928, text: 'This moment feels enormous — and yet, it is only a moment.' }
+      ];
+
+      // ============================================================
+      // 2. Preferences Storage (Strictly NO worry text!)
+      // ============================================================
+      const STORAGE_KEY = 'soft_weeks_worry_cinema_v1';
+      const VALID_THEMES = ['sakura', 'berry', 'linen', 'lilac', 'minimal'];
+      const VALID_SPEEDS = ['gentle', 'short'];
+      const VALID_MOTIONS = ['cinematic', 'calm'];
+
+      function readPrefs() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writePrefs(obj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      const stored = readPrefs();
+      const params = new URLSearchParams(window.location.search);
+      const osReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pick = (v, arr, fb) => (v && arr.includes(v)) ? v : fb;
+
+      const state = {
+        theme: pick(params.get('theme'), VALID_THEMES, pick(stored.theme, VALID_THEMES, 'sakura')),
+        speed: pick(params.get('speed'), VALID_SPEEDS, pick(stored.speed, VALID_SPEEDS, 'gentle')),
+        motion: pick(params.get('motion'), VALID_MOTIONS, pick(stored.motion, VALID_MOTIONS, osReduced ? 'calm' : 'cinematic')),
+        brand: params.has('brand') ? params.get('brand') : (typeof stored.brand === 'string' ? stored.brand : 'Soft Weeks'),
+        credit: params.has('credit') ? params.get('credit') : (typeof stored.credit === 'string' ? stored.credit : 'Soft Weeks · @softweeks'),
+        releasedCount: typeof stored.releasedCount === 'number' && stored.releasedCount >= 0 ? stored.releasedCount : 0
+      };
+
+      function persist() {
+        writePrefs({
+          theme: state.theme,
+          speed: state.speed,
+          motion: state.motion,
+          brand: state.brand,
+          credit: state.credit,
+          releasedCount: state.releasedCount
+        });
+      }
+
+      // Ephemeral worry text — cleared to "" right after Act 1 glyph sampling
+      let ephemeralWorry = '';
+
+      // ============================================================
+      // 3. DOM References
+      // ============================================================
+      const el = {
+        grainOverlay: document.getElementById('grainOverlay'),
+        verticalCredit: document.getElementById('verticalCredit'),
+        card: document.getElementById('card'),
+        canvas: document.getElementById('cosmosCanvas'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        playPauseIcon: document.getElementById('playPauseIcon'),
+        skipBtn: document.getElementById('skipBtn'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        idleView: document.getElementById('idleView'),
+        worryInput: document.getElementById('worryInput'),
+        charCounter: document.getElementById('charCounter'),
+        releaseBtn: document.getElementById('releaseBtn'),
+        previewSkyBtn: document.getElementById('previewSkyBtn'),
+        captionText: document.getElementById('captionText'),
+        closingView: document.getElementById('closingView'),
+        closingQuote: document.getElementById('closingQuote'),
+        anotherBtn: document.getElementById('anotherBtn'),
+        watchAgainBtn: document.getElementById('watchAgainBtn'),
+        progressHit: document.getElementById('progressHit'),
+        progressFill: document.getElementById('progressFill'),
+        drawerBackdrop: document.getElementById('drawerBackdrop'),
+        settingsDrawer: document.getElementById('settingsDrawer'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        themeSwatches: document.getElementById('themeSwatches'),
+        speedChips: document.getElementById('speedChips'),
+        motionChips: document.getElementById('motionChips'),
+        soundToggleCheck: document.getElementById('soundToggleCheck'),
+        brandInput: document.getElementById('brandInput'),
+        creditInput: document.getElementById('creditInput'),
+        resetCountBtn: document.getElementById('resetCountBtn'),
+        copyUrlBtn: document.getElementById('copyUrlBtn'),
+        drawerToast: document.getElementById('drawerToast'),
+        brandText: document.getElementById('brandText')
+      };
+
+      const ctx = el.canvas.getContext('2d');
+
+      // ============================================================
+      // 4. Deterministic Seeded RNG & 2D Fractal Brownian Motion (fBM)
+      // ============================================================
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function hash2(ix, iy, seed) {
+        let n = ix * 374761393 + iy * 668265263 + seed * 1442695041;
+        n = (n ^ (n >> 13)) * 1274126177;
+        return ((n ^ (n >> 16)) >>> 0) / 4294967296;
+      }
+
+      function valueNoise(x, y, seed) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy, seed);
+        const b = hash2(ix + 1, iy, seed);
+        const c = hash2(ix, iy + 1, seed);
+        const d = hash2(ix + 1, iy + 1, seed);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function fbm(x, y, octaves, seed) {
+        let v = 0, amp = 0.5, freq = 1, norm = 0;
+        for (let i = 0; i < octaves; i++) {
+          v += amp * valueNoise(x * freq, y * freq, seed + i * 31);
+          norm += amp;
+          amp *= 0.5;
+          freq *= 2.02;
+        }
+        return v / norm;
+      }
+
+      // ============================================================
+      // 5. Offscreen Pre-Rendered Painterly Textures (Built Once!)
+      // ============================================================
+      // 5a. Seamless 128x128 Film-Grain Tile
+      (function buildFilmGrain() {
+        const gc = document.createElement('canvas');
+        gc.width = 128;
+        gc.height = 128;
+        const gctx = gc.getContext('2d');
+        const img = gctx.createImageData(128, 128);
+        const rng = mulberry32(42071);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const val = Math.floor(rng() * 255);
+          img.data[i] = val;
+          img.data[i + 1] = val;
+          img.data[i + 2] = val;
+          img.data[i + 3] = 255;
+        }
+        gctx.putImageData(img, 0, 0);
+        el.grainOverlay.style.backgroundImage = `url(${gc.toDataURL('image/png')})`;
+      })();
+
+      // 5b. Soft Gaussian Radial Glow Sprites
+      function makeGlowSprite(r, g, b, size = 128) {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const sctx = c.getContext('2d');
+        const half = size / 2;
+        const grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+        grad.addColorStop(0.22, `rgba(${r},${g},${b},0.62)`);
+        grad.addColorStop(0.55, `rgba(${r},${g},${b},0.16)`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      const glowSprites = {
+        white: makeGlowSprite(255, 252, 250, 96),
+        champagne: makeGlowSprite(255, 232, 198, 128),
+        rose: makeGlowSprite(240, 168, 194, 128),
+        lavender: makeGlowSprite(194, 174, 238, 128),
+        ice: makeGlowSprite(196, 224, 255, 128)
+      };
+
+      // 5c. Painterly Earth (480x480 offscreen canvas with fBM continents, clouds, terminator, city lights, Rayleigh halo)
+      const earthCanvas = document.createElement('canvas');
+      earthCanvas.width = 480;
+      earthCanvas.height = 480;
+      (function buildPainterlyEarth() {
+        const ectx = earthCanvas.getContext('2d');
+        const size = 480, cx = 240, cy = 240, R = 162;
+
+        // Multi-layered Rayleigh scattering atmosphere halo
+        const atmoOuter = ectx.createRadialGradient(cx - 18, cy - 18, R * 0.88, cx, cy, R * 1.42);
+        atmoOuter.addColorStop(0, 'rgba(138, 192, 255, 0.52)');
+        atmoOuter.addColorStop(0.32, 'rgba(166, 178, 242, 0.28)');
+        atmoOuter.addColorStop(0.65, 'rgba(232, 186, 212, 0.10)');
+        atmoOuter.addColorStop(1, 'rgba(0,0,0,0)');
+        ectx.fillStyle = atmoOuter;
+        ectx.beginPath();
+        ectx.arc(cx, cy, R * 1.42, 0, Math.PI * 2);
+        ectx.fill();
+
+        // Pixel-shaded sphere with oceans, continents, clouds, terminator & twilight city lights
+        const img = ectx.createImageData(size, size);
+        const d = img.data;
+        const rng = mulberry32(90210);
+        // Light vector (sun from upper-left)
+        const lx = -0.68, ly = -0.42, lz = 0.60;
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const dx = (x - cx) / R;
+            const dy = (y - cy) / R;
+            const distSq = dx * dx + dy * dy;
+            if (distSq > 1.0) continue;
+
+            const dz = Math.sqrt(1 - distSq);
+            const ndotl = dx * lx + dy * ly + dz * lz;
+            const light = Math.max(0, Math.min(1, (ndotl + 0.18) / 1.05));
+            const fresnel = Math.pow(1 - dz, 2.8);
+
+            // Spherical UV distortion for continents
+            const u = dx * 2.1 + 3.4;
+            const v = dy * 2.1 + 1.9;
+            const cont = fbm(u + dz * 0.45, v, 4, 17);
+            const clouds = fbm(u * 1.55 + 8.1, v * 1.9 - 2.3, 4, 89);
+
+            // Base ocean: deep sapphire -> cerulean
+            let r = 20 + 28 * cont;
+            let g = 46 + 52 * cont;
+            let b = 96 + 68 * cont;
+
+            // Soft mossy-indigo-sage continents
+            if (cont > 0.50) {
+              const land = Math.min(1, (cont - 0.50) / 0.16);
+              r = r * (1 - land) + (68 + 38 * land) * land;
+              g = g * (1 - land) + (102 + 24 * land) * land;
+              b = b * (1 - land) + (98 + 14 * land) * land;
+            }
+
+            // Swirling atmospheric clouds
+            const cloudAmt = Math.max(0, (clouds - 0.53) * 2.15);
+            if (cloudAmt > 0) {
+              const ca = Math.min(0.86, cloudAmt);
+              r = r * (1 - ca) + 244 * ca;
+              g = g * (1 - ca) + 236 * ca;
+              b = b * (1 - ca) + 248 * ca;
+            }
+
+            // Apply sunlit crescent vs night-side terminator
+            const shade = 0.08 + 0.96 * Math.pow(light, 0.85);
+            r *= shade;
+            g *= shade;
+            b *= shade;
+
+            // Warm golden-rose limb glow along terminator
+            const term = Math.exp(-Math.pow((ndotl + 0.04) * 5.2, 2)) * 0.34;
+            r += 248 * term;
+            g += 176 * term;
+            b += 164 * term;
+
+            // Delicate warm amber city lights on dark side continents
+            if (ndotl < -0.08 && cont > 0.52 && cloudAmt < 0.35) {
+              const city = hash2(x, y, 777);
+              if (city > 0.986) {
+                const glow = 0.7 + rng() * 0.3;
+                r = Math.min(255, r + 245 * glow);
+                g = Math.min(255, g + 196 * glow);
+                b = Math.min(255, b + 122 * glow);
+              }
+            }
+
+            // Outer Rayleigh rim scattering (blue-periwinkle-blush)
+            const rim = fresnel * (0.28 + 0.72 * Math.max(0, light));
+            r = Math.min(255, r + 150 * rim);
+            g = Math.min(255, g + 188 * rim);
+            b = Math.min(255, b + 255 * rim);
+
+            const idx = (y * size + x) * 4;
+            d[idx] = Math.round(r);
+            d[idx + 1] = Math.round(g);
+            d[idx + 2] = Math.round(b);
+            d[idx + 3] = Math.round(255 * Math.min(1, (1 - distSq) * 18));
+          }
+        }
+        ectx.putImageData(img, 0, 0);
+
+        // Crisp inner atmospheric sheen ring
+        ectx.globalCompositeOperation = 'screen';
+        const innerRim = ectx.createRadialGradient(cx, cy, R * 0.84, cx, cy, R * 1.03);
+        innerRim.addColorStop(0, 'rgba(0,0,0,0)');
+        innerRim.addColorStop(0.65, 'rgba(170, 206, 255, 0.38)');
+        innerRim.addColorStop(1, 'rgba(242, 198, 222, 0.08)');
+        ectx.fillStyle = innerRim;
+        ectx.beginPath();
+        ectx.arc(cx, cy, R * 1.03, 0, Math.PI * 2);
+        ectx.fill();
+      })();
+
+      // 5d. Sculptural Ringed Gas Giant (Back rings + Planet + Front rings, rebuilt per theme)
+      let planetSet = { back: null, body: null, front: null };
+      function buildRingedPlanet(pal) {
+        const W = 560, H = 380, cx = W / 2, cy = H / 2, R = 82;
+
+        function paintRings(half) {
+          const c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const rctx = c.getContext('2d');
+          rctx.save();
+          rctx.translate(cx, cy);
+          rctx.rotate(-0.24);
+          rctx.scale(1, 0.28);
+
+          const startAngle = half === 'back' ? Math.PI : 0;
+          const endAngle = half === 'back' ? Math.PI * 2 : Math.PI;
+          const bands = [
+            { r: 122, w: 12, color: 'rgba(232, 206, 214, 0.22)' },
+            { r: 139, w: 18, color: 'rgba(244, 224, 206, 0.44)' },
+            { r: 158, w: 9,  color: 'rgba(218, 184, 202, 0.32)' },
+            // Cassini gap naturally open around 168-174
+            { r: 182, w: 16, color: 'rgba(226, 202, 218, 0.40)' },
+            { r: 202, w: 10, color: 'rgba(198, 178, 206, 0.26)' },
+            { r: 215, w: 4,  color: 'rgba(248, 232, 222, 0.22)' }
+          ];
+          bands.forEach(b => {
+            rctx.strokeStyle = b.color;
+            rctx.lineWidth = b.w;
+            rctx.beginPath();
+            rctx.arc(0, 0, b.r, startAngle, endAngle);
+            rctx.stroke();
+          });
+
+          // Realistic planetary shadow cast across the back arc of the rings
+          if (half === 'back') {
+            rctx.globalCompositeOperation = 'source-atop';
+            const sg = rctx.createLinearGradient(0, -100, 140, -100);
+            sg.addColorStop(0, 'rgba(12, 8, 24, 0.0)');
+            sg.addColorStop(0.28, 'rgba(12, 8, 24, 0.72)');
+            sg.addColorStop(0.85, 'rgba(12, 8, 24, 0.80)');
+            sg.addColorStop(1, 'rgba(12, 8, 24, 0.0)');
+            rctx.fillStyle = sg;
+            rctx.fillRect(-10, -240, 260, 250);
+          }
+          rctx.restore();
+          return c;
+        }
+
+        const body = document.createElement('canvas');
+        body.width = W; body.height = H;
+        const bctx = body.getContext('2d');
+        bctx.save();
+        bctx.beginPath();
+        bctx.arc(cx, cy, R, 0, Math.PI * 2);
+        bctx.clip();
+
+        // Soft banded atmosphere harmonizing with Soft Weeks theme
+        const bg = bctx.createLinearGradient(cx, cy - R, cx, cy + R);
+        bg.addColorStop(0, pal.planetC);
+        bg.addColorStop(0.22, pal.planetA);
+        bg.addColorStop(0.45, '#E9D6D2');
+        bg.addColorStop(0.68, pal.planetB);
+        bg.addColorStop(0.88, '#665470');
+        bg.addColorStop(1, '#3D3048');
+        bctx.fillStyle = bg;
+        bctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        // Subtle atmospheric banding streaks
+        const rng = mulberry32(31415);
+        for (let i = 0; i < 18; i++) {
+          const by = cy - R + (i / 18) * R * 2;
+          bctx.fillStyle = i % 2 === 0 ? 'rgba(255,246,242,0.09)' : 'rgba(64,44,72,0.10)';
+          bctx.fillRect(cx - R, by, R * 2, 3 + rng() * 6);
+        }
+
+        // Spherical backlit crescent shadow
+        const sh = bctx.createRadialGradient(cx - R * 0.48, cy - R * 0.36, R * 0.1, cx + R * 0.15, cy + R * 0.1, R * 1.18);
+        sh.addColorStop(0, 'rgba(255, 244, 232, 0.28)');
+        sh.addColorStop(0.45, 'rgba(0, 0, 0, 0)');
+        sh.addColorStop(0.76, 'rgba(18, 12, 30, 0.62)');
+        sh.addColorStop(1, 'rgba(12, 8, 22, 0.90)');
+        bctx.fillStyle = sh;
+        bctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+        bctx.restore();
+
+        planetSet = {
+          back: paintRings('back'),
+          body,
+          front: paintRings('front')
+        };
+      }
+
+      // 5e. Volumetric Spiral Galaxy / Milky Way (760x760 offscreen canvas, 2,200+ stars, dark dust lanes)
+      const galaxyCanvas = document.createElement('canvas');
+      galaxyCanvas.width = 760;
+      galaxyCanvas.height = 760;
+      function buildSpiralGalaxy(pal) {
+        const gctx = galaxyCanvas.getContext('2d');
+        const S = 760, cx = S / 2, cy = S / 2;
+        gctx.clearRect(0, 0, S, S);
+        const rng = mulberry32(202612);
+
+        gctx.save();
+        gctx.globalCompositeOperation = 'screen';
+
+        // Soft glowing nebula patches along 4 logarithmic spiral arms
+        const arms = 4;
+        for (let i = 0; i < 160; i++) {
+          const arm = i % arms;
+          const t = Math.pow(rng(), 0.72);
+          const dist = 16 + t * 305;
+          const angle = arm * (Math.PI * 2 / arms) + t * 3.8 + (rng() - 0.5) * 0.58;
+          const x = cx + Math.cos(angle) * dist;
+          const y = cy + Math.sin(angle) * dist;
+          const rad = 28 + rng() * 68;
+          const col = i % 3 === 0 ? pal.nebulaA : (i % 3 === 1 ? pal.nebulaB : pal.nebulaC);
+          const gr = gctx.createRadialGradient(x, y, 0, x, y, rad);
+          gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.09 + rng() * 0.09})`);
+          gr.addColorStop(1, 'rgba(0,0,0,0)');
+          gctx.fillStyle = gr;
+          gctx.beginPath();
+          gctx.arc(x, y, rad, 0, Math.PI * 2);
+          gctx.fill();
+        }
+        gctx.restore();
+
+        // Dark curving dust lanes (low-alpha midnight indigo) for astrophotography depth
+        gctx.save();
+        gctx.globalCompositeOperation = 'source-atop';
+        for (let i = 0; i < 42; i++) {
+          const arm = i % arms;
+          const t = 0.14 + rng() * 0.72;
+          const dist = t * 290;
+          const angle = arm * (Math.PI * 2 / arms) + t * 3.8 + 0.22 + (rng() - 0.5) * 0.22;
+          const x = cx + Math.cos(angle) * dist;
+          const y = cy + Math.sin(angle) * dist;
+          const rad = 18 + rng() * 34;
+          const dg = gctx.createRadialGradient(x, y, 0, x, y, rad);
+          dg.addColorStop(0, 'rgba(10, 7, 22, 0.34)');
+          dg.addColorStop(1, 'rgba(10, 7, 22, 0)');
+          gctx.fillStyle = dg;
+          gctx.beginPath();
+          gctx.arc(x, y, rad, 0, Math.PI * 2);
+          gctx.fill();
+        }
+        gctx.restore();
+
+        // 2,300+ crisp stars plotted along spiral arms
+        gctx.save();
+        gctx.globalCompositeOperation = 'screen';
+        for (let i = 0; i < 2300; i++) {
+          const arm = i % arms;
+          const t = Math.pow(rng(), 0.78);
+          const dist = 6 + t * 340;
+          const spread = (rng() - 0.5) * (0.28 + t * 0.85);
+          const angle = arm * (Math.PI * 2 / arms) + t * 3.8 + spread;
+          const x = cx + Math.cos(angle) * dist;
+          const y = cy + Math.sin(angle) * dist;
+          const size = rng() > 0.94 ? (1.4 + rng() * 1.4) : (0.5 + rng() * 0.95);
+          const pickC = rng();
+          gctx.fillStyle = pickC < 0.35 ? 'rgba(255,244,224,0.88)'
+            : (pickC < 0.65 ? 'rgba(255,226,238,0.82)'
+            : (pickC < 0.85 ? 'rgba(208,224,255,0.84)' : 'rgba(232,216,255,0.82)'));
+          gctx.beginPath();
+          gctx.arc(x, y, size, 0, Math.PI * 2);
+          gctx.fill();
+        }
+
+        // Radiant warm-ivory/champagne galactic core
+        const core = gctx.createRadialGradient(cx, cy, 0, cx, cy, 130);
+        core.addColorStop(0, 'rgba(255, 250, 242, 0.96)');
+        core.addColorStop(0.18, 'rgba(255, 232, 206, 0.72)');
+        core.addColorStop(0.48, `rgba(${pal.nebulaA[0]},${pal.nebulaA[1]},${pal.nebulaA[2]},0.22)`);
+        core.addColorStop(1, 'rgba(0,0,0,0)');
+        gctx.fillStyle = core;
+        gctx.beginPath();
+        gctx.arc(cx, cy, 130, 0, Math.PI * 2);
+        gctx.fill();
+        gctx.restore();
+      }
+
+      // ============================================================
+      // 6. Scene Particle Pools (Parallax Stars, Bokeh, Cloud Banks, Deep Field Galaxies)
+      // ============================================================
+      const parallaxStars = [];
+      const heroStars = [];
+      const bokehMotes = [];
+      const distantGalaxies = [];
+      const glyphParticles = [];
+      let shootingStar = null;
+
+      (function initScenePools() {
+        const rng = mulberry32(88421);
+        const spriteKeys = ['white', 'champagne', 'rose', 'lavender', 'ice'];
+        for (let i = 0; i < 240; i++) {
+          parallaxStars.push({
+            x: rng(), y: rng(),
+            layer: (i % 3) + 1,
+            size: 0.7 + rng() * 1.9,
+            phase: rng() * Math.PI * 2,
+            speed: 0.8 + rng() * 2.1,
+            sprite: glowSprites[spriteKeys[i % spriteKeys.length]]
+          });
+        }
+        // 5 crisp hero stars with ultra-thin 4-point diffraction flares
+        heroStars.push(
+          { x: 0.22, y: 0.24, s: 1.0, p: 0.4 },
+          { x: 0.78, y: 0.20, s: 0.9, p: 1.8 },
+          { x: 0.16, y: 0.68, s: 0.75, p: 3.1 },
+          { x: 0.84, y: 0.62, s: 0.82, p: 4.5 },
+          { x: 0.56, y: 0.14, s: 0.70, p: 5.2 }
+        );
+        for (let i = 0; i < 24; i++) {
+          bokehMotes.push({
+            x: rng(), y: rng(),
+            r: 4 + rng() * 13,
+            speed: 0.012 + rng() * 0.025,
+            drift: (rng() - 0.5) * 0.016,
+            phase: rng() * Math.PI * 2,
+            alpha: 0.08 + rng() * 0.18
+          });
+        }
+        for (let i = 0; i < 22; i++) {
+          distantGalaxies.push({
+            x: 0.08 + rng() * 0.84,
+            y: 0.08 + rng() * 0.74,
+            scale: 0.05 + rng() * 0.12,
+            rot: rng() * Math.PI,
+            tilt: 0.35 + rng() * 0.55,
+            alpha: 0.32 + rng() * 0.50,
+            drift: (rng() - 0.5) * 0.008
+          });
+        }
+      })();
+
+      // Act 1: Sample actual rendered glyph pixels from hidden offscreen canvas
+      function sampleGlyphParticles(text) {
+        glyphParticles.length = 0;
+        const pal = THEME_PALETTES[state.theme] || THEME_PALETTES.sakura;
+        const oc = document.createElement('canvas');
+        oc.width = cw;
+        oc.height = ch;
+        const octx = oc.getContext('2d');
+
+        const fontSize = Math.max(18, Math.min(28, Math.min(cw, ch) * 0.056));
+        octx.font = `400 ${fontSize}px Lora, Georgia, serif`;
+        octx.fillStyle = '#000000';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+
+        // Word-wrap centered
+        const maxW = Math.min(cw * 0.76, 460);
+        const words = text.split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (octx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        const lh = fontSize * 1.48;
+        const startY = ch * 0.46 - ((lines.length - 1) * lh) / 2;
+        lines.forEach((l, i) => octx.fillText(l, cw / 2, startY + i * lh));
+
+        const data = octx.getImageData(0, 0, cw, ch).data;
+        const step = cw > 520 ? 4 : 3;
+        for (let y = 0; y < ch; y += step) {
+          for (let x = 0; x < cw; x += step) {
+            if (data[(y * cw + x) * 4 + 3] > 110) {
+              const color = pal.stardust[Math.floor(Math.random() * pal.stardust.length)];
+              glyphParticles.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 26,
+                vy: -(28 + Math.random() * 72),
+                size: 1.0 + Math.random() * 1.8,
+                delay: (x / cw) * 0.05 + Math.random() * 0.045,
+                phase: Math.random() * Math.PI * 2,
+                color
+              });
+            }
+          }
+        }
+        // Cap cleanly for guaranteed 60fps
+        if (glyphParticles.length > 680) {
+          glyphParticles.sort(() => Math.random() - 0.5);
+          glyphParticles.length = 680;
+        }
+        // Immediately erase the worry text from memory!
+        ephemeralWorry = '';
+      }
+
+      // ============================================================
+      // 7. Procedural Web Audio (Warm Dmaj9 Cosmic Pad — OFF by default)
+      // ============================================================
+      let audioCtx = null, masterGain = null, padFilter = null, soundOn = false;
+
+      function ensureAudio() {
+        if (audioCtx) return true;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return false;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          padFilter = audioCtx.createBiquadFilter();
+          padFilter.type = 'lowpass';
+          padFilter.frequency.setValueAtTime(320, audioCtx.currentTime);
+          padFilter.Q.setValueAtTime(0.65, audioCtx.currentTime);
+
+          [146.83, 220.0, 277.18, 329.63, 369.99].forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f + (i % 2 === 0 ? -0.3 : 0.3), audioCtx.currentTime);
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(i === 0 ? 0.048 : 0.022, audioCtx.currentTime);
+            osc.connect(g);
+            g.connect(padFilter);
+            osc.start();
+          });
+          padFilter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function toggleSound(forceVal) {
+        soundOn = typeof forceVal === 'boolean' ? forceVal : !soundOn;
+        el.soundBtn.classList.toggle('is-active', soundOn);
+        el.soundToggleCheck.checked = soundOn;
+        el.soundIcon.innerHTML = soundOn
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+        if (soundOn && ensureAudio()) {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.30, now + 1.1);
+        } else if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+        }
+      }
+
+      function playChime(freqs, vol = 0.032) {
+        if (!soundOn || !ensureAudio()) return;
+        try {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.12);
+            g.gain.setValueAtTime(0.0001, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(vol, now + i * 0.12 + 0.06);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 2.2);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 2.3);
+          });
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // 8. Canvas Drawing Helpers & 7-Act Cinematic Renderer
+      // ============================================================
+      let cw = 720, ch = 520, dpr = 1;
+      function resizeCanvas() {
+        const rect = el.card.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(240, Math.round(rect.width));
+        ch = Math.max(220, Math.round(rect.height));
+        el.canvas.width = Math.round(cw * dpr);
+        el.canvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(el.card);
+      else window.addEventListener('resize', resizeCanvas);
+
+      const clamp01 = t => Math.max(0, Math.min(1, t));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+      const lerpRGB = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+      const rgb = (c, a = 1) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+
+      function drawDiffractionStar(x, y, size, alpha) {
+        if (alpha <= 0.01) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = alpha;
+        // Core soft glow
+        const gs = size * 24;
+        ctx.drawImage(glowSprites.white, x - gs / 2, y - gs / 2, gs, gs);
+        // Ultra-thin 4-point diffraction spikes
+        ctx.strokeStyle = 'rgba(255, 250, 252, 0.9)';
+        ctx.lineWidth = 0.85;
+        const len = size * 17;
+        ctx.beginPath();
+        ctx.moveTo(x - len, y); ctx.lineTo(x + len, y);
+        ctx.moveTo(x, y - len); ctx.lineTo(x, y + len);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawIdleBokeh(nowSec) {
+        ctx.clearRect(0, 0, cw, ch);
+        const pal = THEME_PALETTES[state.theme] || THEME_PALETTES.sakura;
+        bokehMotes.forEach(m => {
+          const y = ((m.y - nowSec * m.speed * 0.25) % 1 + 1) % 1;
+          const x = m.x + Math.sin(nowSec * 0.45 + m.phase) * 0.025;
+          const px = x * cw, py = y * ch;
+          const g = ctx.createRadialGradient(px, py, 0, px, py, m.r);
+          g.addColorStop(0, `rgba(${pal.nebulaA[0]},${pal.nebulaA[1]},${pal.nebulaA[2]},${m.alpha})`);
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function renderCutscene(p, nowSec) {
+        const pal = THEME_PALETTES[state.theme] || THEME_PALETTES.sakura;
+        const calm = state.motion === 'calm';
+        const cx = cw / 2, cy = ch / 2;
+        const minDim = Math.min(cw, ch);
+
+        // Background Sky Gradient (blends smoothly through all 7 acts)
+        let topCol = pal.card, botCol = pal.card;
+        if (p < 0.16) {
+          const t = smoothstep(0.0, 0.16, p);
+          topCol = lerpRGB(pal.card, pal.mauve, t);
+          botCol = lerpRGB(pal.card, pal.dusk, t);
+        } else if (p < 0.34) {
+          const t = smoothstep(0.16, 0.34, p);
+          topCol = lerpRGB(pal.mauve, pal.zenith, t);
+          botCol = lerpRGB(pal.dusk, pal.mauve, t);
+        } else if (p < 0.84) {
+          const t = smoothstep(0.34, 0.50, p);
+          topCol = lerpRGB(pal.zenith, pal.deep, t);
+          botCol = lerpRGB(pal.mauve, pal.zenith, t);
+        } else if (p < 0.94) {
+          const t = smoothstep(0.84, 0.94, p);
+          topCol = lerpRGB(pal.deep, pal.dusk, t);
+          botCol = lerpRGB(pal.zenith, pal.dawn, t);
+        } else {
+          const t = smoothstep(0.94, 1.0, p);
+          topCol = lerpRGB(pal.dusk, pal.card, t);
+          botCol = lerpRGB(pal.dawn, pal.card, t);
+        }
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, ch);
+        skyGrad.addColorStop(0, rgb(topCol));
+        skyGrad.addColorStop(1, rgb(botCol));
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, cw, ch);
+
+        el.card.classList.toggle('is-dark-sky', p > 0.14 && p < 0.88);
+
+        // Act 2–6 Rich Parallax Starfield (using pre-rendered glow sprites!)
+        const starAlpha = smoothstep(0.13, 0.25, p) * (1 - smoothstep(0.87, 0.95, p));
+        if (starAlpha > 0.01) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          parallaxStars.forEach(s => {
+            const tw = 0.5 + 0.5 * Math.sin(nowSec * s.speed + s.phase);
+            const yShift = calm ? 0 : (p * 0.18 * s.layer);
+            const sx = s.x * cw;
+            const sy = ((s.y + yShift) % 1) * ch;
+            const drawS = s.size * 9.5;
+            ctx.globalAlpha = starAlpha * (0.28 + 0.72 * tw) * (0.55 + s.layer * 0.15);
+            ctx.drawImage(s.sprite, sx - drawS / 2, sy - drawS / 2, drawS, drawS);
+          });
+          ctx.restore();
+        }
+
+        // Act 1: True Glyph-to-Stardust Dissolve (0–18%)
+        if (p < 0.19 && glyphParticles.length > 0) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          // Warm rose-gold backlight bloom behind dissolving text
+          const bloomA = Math.sin(smoothstep(0.0, 0.16, p) * Math.PI) * 0.35;
+          const bg = ctx.createRadialGradient(cx, ch * 0.46, 0, cx, ch * 0.46, minDim * 0.52);
+          bg.addColorStop(0, `rgba(246, 206, 218, ${bloomA})`);
+          bg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, cw, ch);
+
+          glyphParticles.forEach(pt => {
+            const localT = clamp01((p - pt.delay) / 0.12);
+            const driftX = calm ? 0 : (pt.vx * localT + Math.sin(nowSec * 2 + pt.phase) * 9 * localT);
+            const driftY = calm ? (-localT * 18) : (pt.vy * localT * 1.4);
+            const px = pt.x + driftX;
+            const py = pt.y + driftY;
+            const alpha = localT < 0.01 ? 0.92 : (1 - smoothstep(0.35, 1.0, localT));
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(px, py, pt.size * (1 - localT * 0.35), 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        // Act 2: Backlit Blue-Hour Cloud Banks (15–34%)
+        const cloudA = smoothstep(0.14, 0.21, p) * (1 - smoothstep(0.28, 0.35, p));
+        if (cloudA > 0.01) {
+          const rise = smoothstep(0.15, 0.34, p);
+          [0, 1, 2].forEach(layer => {
+            const baseY = ch * (0.64 + layer * 0.13) + rise * ch * (0.28 + layer * 0.18);
+            ctx.save();
+            ctx.globalAlpha = cloudA * (0.34 + layer * 0.22);
+            const puffs = 5 + layer * 2;
+            for (let i = 0; i < puffs; i++) {
+              const px = (i / (puffs - 1)) * cw * 1.1 - cw * 0.05;
+              const py = baseY + Math.sin(i * 1.9 + layer) * 18;
+              const rx = minDim * (0.28 - layer * 0.04);
+              const ry = minDim * (0.11 - layer * 0.015);
+              const cg = ctx.createRadialGradient(px, py - ry * 0.35, ry * 0.1, px, py, rx);
+              cg.addColorStop(0, 'rgba(255, 224, 214, 0.72)');
+              cg.addColorStop(0.55, 'rgba(196, 152, 182, 0.42)');
+              cg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = cg;
+              ctx.beginPath();
+              ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          });
+          // Crisp evening star above clouds
+          drawDiffractionStar(cw * 0.68, ch * 0.26, 0.95, cloudA * 0.9);
+        }
+
+        // Act 3: Painterly Earth — The Pale Blue Dot (30–54%)
+        const earthA = smoothstep(0.29, 0.36, p) * (1 - smoothstep(0.49, 0.56, p));
+        if (earthA > 0.01) {
+          const eT = clamp01((p - 0.30) / 0.23);
+          const eSize = minDim * (calm ? 0.48 : lerp(0.86, 0.06, Math.pow(eT, 0.85)));
+          const ex = cx;
+          const ey = cy - ch * 0.04 + (calm ? 0 : lerp(ch * 0.05, -ch * 0.02, eT));
+          ctx.save();
+          ctx.globalAlpha = earthA;
+          ctx.drawImage(earthCanvas, ex - eSize / 2, ey - eSize / 2, eSize, eSize);
+
+          // Whisper-soft editorial hairline pointer around 42–48%
+          const ptrA = smoothstep(0.40, 0.43, p) * (1 - smoothstep(0.47, 0.50, p));
+          if (ptrA > 0.01) {
+            ctx.globalAlpha = ptrA;
+            const px = ex + eSize * 0.25 + 6;
+            const py = ey - eSize * 0.14;
+            ctx.strokeStyle = 'rgba(255, 245, 248, 0.6)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px + 26, py - 18);
+            ctx.lineTo(px + 42, py - 18);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(255, 245, 248, 0.88)';
+            ctx.font = 'italic 400 11.5px Lora, Georgia, serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('everything you know is right there', px + 48, py - 18);
+          }
+          ctx.restore();
+        }
+
+        // Act 4: Quiet Solar System & Sculptural Ringed Gas Giant (48–69%)
+        const solarA = smoothstep(0.47, 0.53, p) * (1 - smoothstep(0.64, 0.70, p));
+        if (solarA > 0.01) {
+          const sT = clamp01((p - 0.48) / 0.21);
+          ctx.save();
+          ctx.globalAlpha = solarA;
+
+          // Warm ivory-amber Sun partially off-center with layered corona
+          const sx = cw * 0.18, sy = ch * 0.34;
+          const sunS = minDim * 0.56;
+          ctx.globalCompositeOperation = 'screen';
+          ctx.drawImage(glowSprites.champagne, sx - sunS / 2, sy - sunS / 2, sunS, sunS);
+          ctx.drawImage(glowSprites.white, sx - sunS * 0.16, sy - sunS * 0.16, sunS * 0.32, sunS * 0.32);
+
+          // Whisper-thin anamorphic rose-gold flare streak
+          const fg = ctx.createLinearGradient(sx - minDim * 0.4, sy, sx + minDim * 0.6, sy);
+          fg.addColorStop(0, 'rgba(0,0,0,0)');
+          fg.addColorStop(0.35, 'rgba(248, 212, 200, 0.24)');
+          fg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = fg;
+          ctx.fillRect(0, sy - 1.5, cw, 3);
+
+          // Whisper-thin elliptical orbital arcs
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = 'rgba(255, 240, 244, 0.16)';
+          ctx.lineWidth = 0.75;
+          [0.34, 0.54, 0.74].forEach(f => {
+            ctx.beginPath();
+            ctx.ellipse(sx, sy, minDim * f, minDim * f * 0.34, -0.14, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+
+          // Sculptural Ringed Gas Giant gliding gracefully in foreground parallax
+          if (planetSet.body) {
+            const pScale = minDim * (calm ? 0.0014 : lerp(0.0019, 0.0011, sT));
+            const pw = 560 * pScale, ph = 380 * pScale;
+            const px = cw * lerp(0.66, 0.54, sT);
+            const py = ch * lerp(0.46, 0.40, sT);
+            ctx.drawImage(planetSet.back, px - pw / 2, py - ph / 2, pw, ph);
+            ctx.drawImage(planetSet.body, px - pw / 2, py - ph / 2, pw, ph);
+            ctx.drawImage(planetSet.front, px - pw / 2, py - ph / 2, pw, ph);
+          }
+          ctx.restore();
+        }
+
+        // Act 5: Volumetric Milky Way & Sea of Nebulae (65–88%)
+        const milA = smoothstep(0.64, 0.72, p) * (1 - smoothstep(0.87, 0.94, p));
+        if (milA > 0.01) {
+          const mT = clamp01((p - 0.65) / 0.25);
+          const scale = calm ? 0.85 : lerp(1.08, 0.22, smoothstep(0.18, 0.96, mT));
+          const rot = calm ? -0.35 : (-0.35 + mT * 0.26);
+          ctx.save();
+          ctx.translate(cx, cy - ch * 0.04);
+          ctx.rotate(rot);
+          ctx.scale(scale, scale * 0.54);
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = milA * 0.92;
+          const gs = minDim * 1.15;
+          ctx.drawImage(galaxyCanvas, -gs / 2, -gs / 2, gs, gs);
+          ctx.restore();
+
+          // Hero diffraction stars
+          heroStars.forEach(hs => {
+            const pulse = 0.65 + 0.35 * Math.sin(nowSec * 1.7 + hs.p);
+            drawDiffractionStar(hs.x * cw, hs.y * ch, hs.s, milA * pulse * 0.85);
+          });
+        }
+
+        // Act 6: Deep Field Distant Galaxies & Rose-Gold Shooting Star (82–93%)
+        const deepA = smoothstep(0.81, 0.86, p) * (1 - smoothstep(0.90, 0.95, p));
+        if (deepA > 0.01) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          distantGalaxies.forEach(g => {
+            const gx = (g.x + g.drift * (p - 0.82) * 10) * cw;
+            const gy = g.y * ch;
+            const gs = minDim * g.scale;
+            ctx.save();
+            ctx.translate(gx, gy);
+            ctx.rotate(g.rot);
+            ctx.scale(1, g.tilt);
+            ctx.globalAlpha = deepA * g.alpha;
+            ctx.drawImage(galaxyCanvas, -gs / 2, -gs / 2, gs, gs);
+            ctx.restore();
+          });
+          ctx.restore();
+
+          // Single delicate tapering rose-gold shooting star
+          const ssT = clamp01((p - 0.84) / 0.065);
+          if (ssT > 0 && ssT < 1) {
+            const sx = lerp(cw * 0.16, cw * 0.78, ssT);
+            const sy = lerp(ch * 0.14, ch * 0.42, ssT);
+            const sg = ctx.createLinearGradient(sx - 68, sy - 30, sx, sy);
+            sg.addColorStop(0, 'rgba(255, 224, 232, 0)');
+            sg.addColorStop(1, `rgba(255, 248, 244, ${Math.sin(ssT * Math.PI) * 0.95})`);
+            ctx.strokeStyle = sg;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(sx - 68, sy - 30);
+            ctx.lineTo(sx, sy);
+            ctx.stroke();
+          }
+        }
+
+        // Act 7: Soft Dawn Return & Rising Sunlit Aurora Ribbons (88–100%)
+        const dawnA = smoothstep(0.86, 0.94, p) * (1 - smoothstep(0.97, 1.0, p));
+        if (dawnA > 0.01) {
+          ctx.save();
+          const dg = ctx.createRadialGradient(cx, ch * 0.95, 10, cx, ch * 0.95, Math.max(cw, ch) * 0.9);
+          dg.addColorStop(0, `rgba(${pal.aurora[0]},${pal.aurora[1]},${pal.aurora[2]},${0.45 * dawnA})`);
+          dg.addColorStop(0.55, `rgba(255, 236, 228, ${0.28 * dawnA})`);
+          dg.addColorStop(1, 'rgba(255, 250, 250, 0)');
+          ctx.fillStyle = dg;
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.restore();
+        }
+      }
+
+      // ============================================================
+      // 9. State Machine & Animation Loop
+      // ============================================================
+      let mode = 'idle'; // 'idle' | 'cutscene' | 'closing'
+      let isPaused = false;
+      let elapsedMs = 0;
+      let lastTime = performance.now();
+      let lastCap = '';
+
+      const getDurMs = () => state.speed === 'short' ? 24000 : 46000;
+
+      function updateMeta() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const pal = THEME_PALETTES[state.theme] || THEME_PALETTES.sakura;
+        buildRingedPlanet(pal);
+        buildSpiralGalaxy(pal);
+
+        el.brandText.textContent = (state.brand || 'Soft Weeks').trim() || 'Soft Weeks';
+        const prefix = (state.credit || '').trim();
+        const cnt = `${state.releasedCount} released`;
+        el.verticalCredit.textContent = prefix ? `${prefix} · ${cnt}` : cnt;
+
+        el.themeSwatches.querySelectorAll('.swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === state.theme));
+        el.speedChips.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('active', b.dataset.speed === state.speed));
+        el.motionChips.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('active', b.dataset.motion === state.motion));
+        el.brandInput.value = state.brand;
+        el.creditInput.value = state.credit;
+      }
+
+      function autoGrow() {
+        el.worryInput.style.height = 'auto';
+        el.worryInput.style.height = `${Math.min(el.worryInput.scrollHeight, 140)}px`;
+        const len = el.worryInput.value.length;
+        el.charCounter.textContent = `${len} / 280`;
+        el.charCounter.classList.toggle('is-visible', len > 200);
+      }
+
+      function startCutscene(rawText) {
+        ephemeralWorry = rawText;
+        elapsedMs = 0;
+        isPaused = false;
+        lastCap = '';
+        mode = 'cutscene';
+
+        resizeCanvas();
+        sampleGlyphParticles(ephemeralWorry); // Clears ephemeralWorry to "" immediately!
+
+        el.worryInput.value = '';
+        autoGrow();
+        el.idleView.classList.add('is-hidden');
+        el.closingView.classList.add('is-hidden');
+        el.card.classList.add('is-cutscene');
+        el.captionText.classList.remove('is-visible');
+        updatePlayIcon();
+        playChime([523.25, 659.25, 783.99], 0.024);
+        lastTime = performance.now();
+      }
+
+      function finishCutscene() {
+        ephemeralWorry = '';
+        mode = 'closing';
+        isPaused = false;
+        el.card.classList.remove('is-cutscene', 'is-dark-sky');
+        el.progressFill.style.width = '0%';
+        el.captionText.classList.remove('is-visible');
+        state.releasedCount += 1;
+        persist();
+        updateMeta();
+        el.closingQuote.textContent = CLOSING_QUOTES[state.releasedCount % CLOSING_QUOTES.length];
+        el.idleView.classList.add('is-hidden');
+        el.closingView.classList.remove('is-hidden');
+        playChime([587.33, 880.0], 0.030);
+      }
+
+      function resetToIdle() {
+        mode = 'idle';
+        isPaused = false;
+        el.card.classList.remove('is-cutscene', 'is-dark-sky');
+        el.progressFill.style.width = '0%';
+        el.captionText.classList.remove('is-visible');
+        el.closingView.classList.add('is-hidden');
+        el.idleView.classList.remove('is-hidden');
+        el.worryInput.focus();
+      }
+
+      function updatePlayIcon() {
+        el.playPauseIcon.innerHTML = isPaused
+          ? '<polygon points="6 4 20 12 6 20 6 4"></polygon>'
+          : '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      }
+
+      function togglePlayPause() {
+        if (mode !== 'cutscene') return;
+        isPaused = !isPaused;
+        updatePlayIcon();
+        if (!isPaused) lastTime = performance.now();
+      }
+
+      function tick(now) {
+        const dt = Math.min(Math.max(now - lastTime, 0), 50);
+        lastTime = now;
+
+        if (mode === 'idle' || mode === 'closing') {
+          drawIdleBokeh(now / 1000);
+        } else if (mode === 'cutscene') {
+          if (!isPaused) elapsedMs += dt;
+          const durMs = getDurMs();
+          const p = Math.min(1, elapsedMs / durMs);
+          el.progressFill.style.width = `${(p * 100).toFixed(2)}%`;
+
+          // Audio filter sweep
+          if (soundOn && audioCtx && padFilter) {
+            const open = Math.sin(clamp01((p - 0.14) / 0.72) * Math.PI);
+            padFilter.frequency.setTargetAtTime(300 + open * 720, audioCtx.currentTime, 0.25);
+          }
+
+          // Synchronized film subtitles
+          const act = ACTS.find(a => p >= a.from && p < a.to);
+          const text = act ? act.text : '';
+          if (text !== lastCap) {
+            lastCap = text;
+            el.captionText.classList.remove('is-visible');
+            if (text) {
+              setTimeout(() => {
+                if (mode === 'cutscene' && lastCap === text) {
+                  el.captionText.textContent = text;
+                  el.captionText.classList.add('is-visible');
+                }
+              }, 220);
+            }
+          }
+
+          renderCutscene(p, now / 1000);
+          if (p >= 1) finishCutscene();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 10. Events & Settings Drawer
+      // ============================================================
+      function handleRelease() {
+        const txt = el.worryInput.value.trim();
+        if (!txt) {
+          el.worryInput.classList.remove('is-nudge');
+          void el.worryInput.offsetWidth;
+          el.worryInput.classList.add('is-nudge');
+          el.worryInput.focus();
+          return;
+        }
+        startCutscene(txt);
+      }
+
+      el.releaseBtn.addEventListener('click', handleRelease);
+      el.previewSkyBtn.addEventListener('click', () => startCutscene('A quiet thought drifting out into the night sky'));
+      el.worryInput.addEventListener('input', autoGrow);
+      el.worryInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          handleRelease();
+        }
+      });
+
+      document.querySelectorAll('.mood-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          el.worryInput.value = chip.dataset.prompt;
+          autoGrow();
+          el.worryInput.focus();
+        });
+      });
+
+      el.playPauseBtn.addEventListener('click', togglePlayPause);
+      el.skipBtn.addEventListener('click', finishCutscene);
+      el.anotherBtn.addEventListener('click', resetToIdle);
+      el.watchAgainBtn.addEventListener('click', () => startCutscene('A quiet moment to breathe'));
+      el.soundBtn.addEventListener('click', () => toggleSound());
+      el.soundToggleCheck.addEventListener('change', (e) => toggleSound(e.target.checked));
+
+      // Scrubbable 2px progress bar
+      el.progressHit.addEventListener('click', (e) => {
+        if (mode !== 'cutscene') return;
+        const rect = el.progressHit.getBoundingClientRect();
+        const ratio = clamp01((e.clientX - rect.left) / rect.width);
+        elapsedMs = ratio * getDurMs();
+      });
+
+      // Settings Drawer
+      function openSettings() {
+        el.card.classList.add('drawer-open');
+        el.drawerBackdrop.classList.add('open');
+        el.settingsDrawer.classList.add('open');
+      }
+      function closeSettings() {
+        el.card.classList.remove('drawer-open');
+        el.drawerBackdrop.classList.remove('open');
+        el.settingsDrawer.classList.remove('open');
+      }
+      el.settingsBtn.addEventListener('click', openSettings);
+      el.closeSettingsBtn.addEventListener('click', closeSettings);
+      el.drawerBackdrop.addEventListener('click', closeSettings);
+
+      el.themeSwatches.addEventListener('click', (e) => {
+        const b = e.target.closest('.swatch-btn');
+        if (!b) return;
+        state.theme = b.dataset.theme;
+        persist();
+        updateMeta();
+      });
+      el.speedChips.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        state.speed = b.dataset.speed;
+        persist();
+        updateMeta();
+      });
+      el.motionChips.addEventListener('click', (e) => {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        state.motion = b.dataset.motion;
+        persist();
+        updateMeta();
+      });
+      el.brandInput.addEventListener('input', (e) => {
+        state.brand = e.target.value;
+        persist();
+        updateMeta();
+      });
+      el.creditInput.addEventListener('input', (e) => {
+        state.credit = e.target.value;
+        persist();
+        updateMeta();
+      });
+      el.resetCountBtn.addEventListener('click', () => {
+        state.releasedCount = 0;
+        persist();
+        updateMeta();
+        el.drawerToast.textContent = 'Counter reset';
+        setTimeout(() => { el.drawerToast.textContent = ''; }, 1800);
+      });
+
+      el.copyUrlBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('theme', state.theme);
+        url.searchParams.set('speed', state.speed);
+        url.searchParams.set('motion', state.motion);
+        url.searchParams.set('brand', state.brand);
+        url.searchParams.set('credit', state.credit);
+        url.searchParams.set('sound', '0');
+
+        const ta = document.createElement('textarea');
+        ta.value = url.toString();
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.drawerToast.textContent = 'Embed URL copied';
+        } catch (err) {
+          el.drawerToast.textContent = 'Select & copy URL';
+        }
+        document.body.removeChild(ta);
+        setTimeout(() => { el.drawerToast.textContent = ''; }, 2000);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (e.key === 'Escape') {
+          if (el.settingsDrawer.classList.contains('open')) closeSettings();
+          return;
+        }
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.code === 'Space' && mode === 'cutscene') {
+          e.preventDefault();
+          togglePlayPause();
+        } else if (e.key === 'r' || e.key === 'R') {
+          if (mode === 'closing' || mode === 'cutscene') startCutscene('A quiet moment to breathe');
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleSound();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && mode === 'cutscene' && !isPaused) {
+          isPaused = true;
+          updatePlayIcon();
+        } else {
+          lastTime = performance.now();
+        }
+      });
+
+      // Boot
+      resizeCanvas();
+      updateMeta();
+      autoGrow();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

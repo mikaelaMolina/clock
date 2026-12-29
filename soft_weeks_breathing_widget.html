@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sakura">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Weeks Breathing Widget</title>
+  <!-- Ultra-simple symmetrical 5-petal sakura favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23E8A4B8'%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='7' rx='3.1' ry='4.6' transform='rotate(288 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2.1' fill='%23B85D78'/%3E%3C/svg%3E" />
+  <!-- Google Fonts: Lora (serif) + DM Sans (quiet UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. Five Coordinated Pastel Themes
+       ============================================================ */
+    :root,
+    [data-theme="sakura"] {
+      --frame: #F7DAE2;
+      --accent: #B85D78;
+      --accent-soft: #E5A5B8;
+      --orb-outer: rgba(242, 186, 201, 0.24);
+      --orb-mid: rgba(235, 165, 186, 0.32);
+      --orb-inner: rgba(222, 141, 165, 0.26);
+      --orb-border: rgba(184, 93, 120, 0.20);
+      --card: #FFFAFA;
+      --border: #F0CFD8;
+      --soft: #F9E8EE;
+      --text: #4B2F39;
+      --muted: #987380;
+      --glass: rgba(255, 250, 250, 0.96);
+    }
+
+    [data-theme="berry"] {
+      --frame: #F1CDD9;
+      --accent: #8E3A58;
+      --accent-soft: #CE85A0;
+      --orb-outer: rgba(206, 133, 160, 0.22);
+      --orb-mid: rgba(192, 110, 141, 0.28);
+      --orb-inner: rgba(174, 88, 120, 0.24);
+      --orb-border: rgba(142, 58, 88, 0.20);
+      --card: #FFFAFB;
+      --border: #E8C2D0;
+      --soft: #F5E0E8;
+      --text: #40222E;
+      --muted: #8A6171;
+      --glass: rgba(255, 250, 251, 0.96);
+    }
+
+    [data-theme="linen"] {
+      --frame: #EDE4DA;
+      --accent: #7E6352;
+      --accent-soft: #C4A995;
+      --orb-outer: rgba(196, 169, 149, 0.22);
+      --orb-mid: rgba(180, 148, 126, 0.26);
+      --orb-inner: rgba(158, 126, 106, 0.22);
+      --orb-border: rgba(126, 99, 82, 0.20);
+      --card: #FDFBF8;
+      --border: #E4D9CE;
+      --soft: #F2EBE3;
+      --text: #3E322B;
+      --muted: #88776C;
+      --glass: rgba(253, 251, 248, 0.96);
+    }
+
+    [data-theme="lilac"] {
+      --frame: #E7DFF2;
+      --accent: #6C548B;
+      --accent-soft: #B49ED1;
+      --orb-outer: rgba(180, 158, 209, 0.24);
+      --orb-mid: rgba(162, 138, 196, 0.28);
+      --orb-inner: rgba(140, 114, 178, 0.24);
+      --orb-border: rgba(108, 84, 139, 0.20);
+      --card: #FCFAFF;
+      --border: #DED4EC;
+      --soft: #F0EAF8;
+      --text: #352A45;
+      --muted: #7C6E91;
+      --glass: rgba(252, 250, 255, 0.96);
+    }
+
+    [data-theme="minimal"] {
+      --frame: #F3F1F2;
+      --accent: #5E5256;
+      --accent-soft: #B4A8AC;
+      --orb-outer: rgba(180, 168, 172, 0.18);
+      --orb-mid: rgba(156, 142, 147, 0.22);
+      --orb-inner: rgba(126, 114, 118, 0.18);
+      --orb-border: rgba(94, 82, 86, 0.18);
+      --card: #FFFFFF;
+      --border: #E6E2E3;
+      --soft: #F5F3F4;
+      --text: #2F292B;
+      --muted: #7F7679;
+      --glass: rgba(255, 255, 255, 0.97);
+    }
+
+    /* ============================================================
+       2. Reset & Zero-Scrollbar Viewport Frame
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--frame);
+      color: var(--text);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .outer-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4.2vmin, 28px) clamp(22px, 5.2vmin, 38px) clamp(10px, 2.6vmin, 14px);
+    }
+
+    /* Signature right outer margin vertical micro-label */
+    .vertical-credit {
+      position: fixed;
+      right: clamp(5px, 1.5vmin, 11px);
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      writing-mode: vertical-rl;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      opacity: 0.65;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+
+    /* ============================================================
+       3. Warm Ivory-Blush Editorial Card
+       ============================================================ */
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 560px;
+      max-height: 540px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(14px, 3.2vmin, 24px) clamp(16px, 4vmin, 28px) clamp(14px, 3vmin, 22px);
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Top-right hover-only icon toolbar (3 icons max) */
+    .hover-toolbar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      z-index: 10;
+    }
+
+    .card:hover .hover-toolbar,
+    .card:focus-within .hover-toolbar {
+      opacity: 1;
+    }
+
+    @media (hover: none) and (pointer: coarse), (max-width: 400px) {
+      .hover-toolbar {
+        opacity: 0.35;
+      }
+      .hover-toolbar:hover,
+      .hover-toolbar:focus-within {
+        opacity: 1;
+      }
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--accent);
+      background-color: var(--soft);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .icon-btn.is-active {
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       4. Top Technique Selector Tabs + Quiet Subtitle
+       ============================================================ */
+    .top-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(5px, 1.3vmin, 8px);
+      z-index: 3;
+      flex-shrink: 0;
+    }
+
+    .tech-tabs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 4vmin, 26px);
+      flex-wrap: nowrap;
+    }
+
+    .tech-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11px, 2.2vmin, 12.5px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      padding: 4px 2px 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .tech-tab:hover {
+      color: var(--text);
+    }
+
+    .tech-tab.active {
+      color: var(--accent);
+    }
+
+    .tech-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      border-radius: 999px;
+      background-color: var(--accent);
+    }
+
+    .tech-tab:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .tech-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(10px, 1.95vmin, 11.5px);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.015em;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* ============================================================
+       5. Centerpiece: Soft Concentric Breathing Orb / Minimal Ring
+       ============================================================ */
+    .stage {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .orb-button {
+      position: relative;
+      width: clamp(148px, 46vmin, 250px);
+      height: clamp(148px, 46vmin, 250px);
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .orb-button:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    /* 3 Nested Translucent Concentric Circles (Soft Orb style) */
+    .orb-layers {
+      position: absolute;
+      inset: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .orb-circle {
+      position: absolute;
+      border-radius: 50%;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .orb-outer {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, var(--orb-outer) 0%, transparent 74%);
+      border: 1px solid var(--orb-border);
+    }
+
+    .orb-mid {
+      width: 78%;
+      height: 78%;
+      background: radial-gradient(circle, var(--orb-mid) 0%, transparent 76%);
+      border: 1px solid var(--orb-border);
+    }
+
+    .orb-inner {
+      width: 56%;
+      height: 56%;
+      background-color: var(--orb-inner);
+    }
+
+    /* Minimal Ring alternate visual (hides nested fills, shows crisp ring + gliding dot) */
+    .orb-button[data-style="ring"] .orb-layers {
+      opacity: 0 !important;
+    }
+
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .ring-dot {
+      display: none;
+      filter: drop-shadow(0 0 4px var(--accent-soft));
+    }
+
+    .orb-button[data-style="ring"] .ring-dot {
+      display: block;
+    }
+
+    /* Centered Lora Phase Cue + Tabular Countdown */
+    .cue-center {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 0 12px;
+    }
+
+    .phase-cue {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.18rem, 4vmin, 1.62rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.15;
+      letter-spacing: -0.005em;
+    }
+
+    .phase-count {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.88rem, 2.4vmin, 1.05rem);
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      min-height: 1.1em;
+    }
+
+    .phase-count.is-hidden {
+      opacity: 0;
+    }
+
+    /* Smooth Completion State */
+    .completion-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      animation: softFadeIn 0.45s ease forwards;
+    }
+
+    .completion-view.is-visible {
+      display: flex;
+    }
+
+    .completion-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.35rem, 4.4vmin, 1.78rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .completion-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11px, 2vmin, 12.5px);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .completion-btn {
+      margin-top: 6px;
+    }
+
+    @keyframes softFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       6. Quiet Single-Row Bottom Controls
+       ============================================================ */
+    .bottom-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 3;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background-color: var(--soft);
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11.5px, 2.1vmin, 12.5px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 6px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .reset-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11px, 2vmin, 12px);
+      font-weight: 500;
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, color 0.18s ease, background-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .reset-btn.is-active {
+      opacity: 0.85;
+    }
+
+    .reset-btn:hover {
+      opacity: 1;
+      color: var(--accent);
+      background-color: var(--soft);
+    }
+
+    .session-timer {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(11px, 2vmin, 12px);
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      min-width: 34px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .session-timer.is-hidden {
+      display: none;
+    }
+
+    /* Bottom Inner Edge 2px Hairline Progress Bar */
+    .progress-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--soft);
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    /* ============================================================
+       7. Outer Centered Sakura Brand Footer
+       ============================================================ */
+    .brand-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: clamp(7px, 1.8vmin, 11px);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      opacity: 0.85;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .sakura-icon {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       8. Clean In-Card Overlays ("Why this works" & Settings)
+       ============================================================ */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--glass);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .overlay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .overlay-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .overlay-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 14px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .note-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(12.5px, 2.4vmin, 13.5px);
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .note-comfort {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .setting-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .swatch-circle:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch-circle.active {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .overlay-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .ghost-btn:hover {
+      background-color: var(--soft);
+    }
+
+    .done-btn {
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+
+    .done-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Compact Notion embed responsiveness (down to 320×340) */
+    @media (max-height: 360px) {
+      .orb-button {
+        width: clamp(132px, 40vmin, 168px);
+        height: clamp(132px, 40vmin, 168px);
+      }
+      .card {
+        padding: 12px 14px 12px;
+      }
+      .brand-footer {
+        margin-top: 6px;
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .overlay, .pill-btn, .reset-btn, .progress-fill, .orb-circle {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-frame">
+    <!-- Whisper-quiet right outer margin vertical micro-label -->
+    <div class="vertical-credit" id="verticalCredit">Soft Weeks · 0 breaths</div>
+
+    <!-- Centered warm ivory-blush editorial card -->
+    <main class="card" id="card" aria-label="Soft Weeks Breathing Widget" tabindex="0">
+
+      <!-- Top-right hover-only toolbar (3 icons max) -->
+      <div class="hover-toolbar" role="toolbar" aria-label="Widget actions">
+        <button type="button" class="icon-btn" id="infoBtn" title="Why this works" aria-label="Why this works">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="soundBtn" title="Toggle soft chime (M)" aria-label="Toggle chime">
+          <svg id="soundIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="Settings" aria-label="Open settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Top: Minimal inline technique tabs + quiet subtitle -->
+      <header class="top-block">
+        <nav class="tech-tabs" role="tablist" aria-label="Breathing techniques">
+          <button type="button" class="tech-tab active" role="tab" aria-selected="true" data-tech="sigh">Cyclic Sigh</button>
+          <button type="button" class="tech-tab" role="tab" aria-selected="false" data-tech="box">Box</button>
+          <button type="button" class="tech-tab" role="tab" aria-selected="false" data-tech="478">4-7-8</button>
+        </nav>
+        <p class="tech-subtitle" id="techSubtitle">Double inhale, slow exhale · calms fast</p>
+      </header>
+
+      <!-- Centerpiece: Soft Orb / Minimal Ring -->
+      <section class="stage" aria-live="polite">
+        <button type="button" class="orb-button" id="orbBtn" data-style="orb" aria-label="Start or pause breathing">
+          <!-- 3 nested translucent concentric circles (Soft Orb) -->
+          <div class="orb-layers" id="orbLayers" aria-hidden="true">
+            <div class="orb-circle orb-outer"></div>
+            <div class="orb-circle orb-mid"></div>
+            <div class="orb-circle orb-inner"></div>
+          </div>
+
+          <!-- Single razor-thin 1.5px SVG progress ring (+ gliding dot for Minimal Ring mode) -->
+          <svg class="ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="108" fill="none" stroke="var(--border)" stroke-width="1.2" opacity="0.7" />
+            <circle
+              id="phaseArc"
+              cx="120" cy="120" r="108"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-dasharray="678.58"
+              stroke-dashoffset="678.58"
+              transform="rotate(-90 120 120)"
+              opacity="0.85"
+            />
+            <circle id="ringDot" class="ring-dot" cx="120" cy="12" r="4.5" fill="var(--accent)" />
+          </svg>
+
+          <!-- Centered Lora cue & clean countdown -->
+          <div class="cue-center">
+            <span class="phase-cue" id="phaseCue">Ready</span>
+            <span class="phase-count is-hidden" id="phaseCount"></span>
+          </div>
+        </button>
+
+        <!-- Smooth fade-in completion state -->
+        <div class="completion-view" id="completionView">
+          <div class="completion-title">Nicely done</div>
+          <div class="completion-sub" id="completionSub">12 breaths completed</div>
+          <button type="button" class="pill-btn completion-btn" id="breatheAgainBtn">Breathe again</button>
+        </div>
+      </section>
+
+      <!-- Bottom: Whisper-quiet single row -->
+      <footer class="bottom-row" id="bottomRow">
+        <button type="button" class="pill-btn" id="startBtn">Start</button>
+        <button type="button" class="reset-btn" id="resetBtn" title="Reset (R)">Reset</button>
+        <span class="session-timer" id="sessionTimer">2:00</span>
+      </footer>
+
+      <!-- Delicate 2px session hairline progress bar -->
+      <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- In-Card "Why this works" note -->
+      <div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-label="Why this works">
+        <div class="overlay-head">
+          <span class="overlay-title" id="infoTitle">Cyclic Sigh</span>
+          <button type="button" class="icon-btn" id="closeInfoBtn" aria-label="Close note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="overlay-body">
+          <p class="note-text" id="infoBody"></p>
+          <p class="note-comfort">Breathe softly and comfortably. Pause if you feel dizzy or lightheaded.</p>
+        </div>
+        <div class="overlay-foot">
+          <span style="font-size:10px;color:var(--muted);">Space · R · M · Esc</span>
+          <button type="button" class="done-btn" id="doneInfoBtn">Done</button>
+        </div>
+      </div>
+
+      <!-- Clean uncluttered Settings Drawer -->
+      <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Settings">
+        <div class="overlay-head">
+          <span class="overlay-title">Settings</span>
+          <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="overlay-body">
+          <!-- Theme swatches -->
+          <div class="setting-row">
+            <span class="setting-label">Theme</span>
+            <div class="swatch-row" id="themeSwatches">
+              <button type="button" class="swatch-circle" data-theme="sakura" title="Sakura" style="background:linear-gradient(135deg,#F7DAE2 50%,#B85D78 50%);"></button>
+              <button type="button" class="swatch-circle" data-theme="berry" title="Berry" style="background:linear-gradient(135deg,#F1CDD9 50%,#8E3A58 50%);"></button>
+              <button type="button" class="swatch-circle" data-theme="linen" title="Linen" style="background:linear-gradient(135deg,#EDE4DA 50%,#7E6352 50%);"></button>
+              <button type="button" class="swatch-circle" data-theme="lilac" title="Lilac" style="background:linear-gradient(135deg,#E7DFF2 50%,#6C548B 50%);"></button>
+              <button type="button" class="swatch-circle" data-theme="minimal" title="Minimal" style="background:linear-gradient(135deg,#F3F1F2 50%,#5E5256 50%);"></button>
+            </div>
+          </div>
+
+          <!-- Visual Style -->
+          <div class="setting-row">
+            <span class="setting-label">Style</span>
+            <div class="chip-row" id="styleChips">
+              <button type="button" class="chip-btn" data-style="orb">Soft Orb</button>
+              <button type="button" class="chip-btn" data-style="ring">Minimal Ring</button>
+            </div>
+          </div>
+
+          <!-- Session Duration -->
+          <div class="setting-row">
+            <span class="setting-label">Session</span>
+            <div class="chip-row" id="durChips">
+              <button type="button" class="chip-btn" data-dur="1">1m</button>
+              <button type="button" class="chip-btn" data-dur="2">2m</button>
+              <button type="button" class="chip-btn" data-dur="3">3m</button>
+              <button type="button" class="chip-btn" data-dur="5">5m</button>
+              <button type="button" class="chip-btn" data-dur="open">Open</button>
+            </div>
+          </div>
+        </div>
+        <div class="overlay-foot">
+          <button type="button" class="ghost-btn" id="copyUrlBtn">Copy Notion Embed URL</button>
+          <button type="button" class="done-btn" id="doneSettingsBtn">Done</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom centered footer in pink outer margin -->
+    <div class="brand-footer" aria-hidden="true">
+      <svg class="sakura-icon" viewBox="0 0 24 24">
+        <g fill="var(--accent-soft)">
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(72 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(144 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(216 12 12)" />
+          <ellipse cx="12" cy="7" rx="3.1" ry="4.6" transform="rotate(288 12 12)" />
+        </g>
+        <circle cx="12" cy="12" r="2.1" fill="var(--accent)" />
+      </svg>
+      <span>Soft Weeks</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Breathing Techniques & Science Notes
+      // ============================================================
+      const TECHNIQUES = {
+        sigh: {
+          name: 'Cyclic Sigh',
+          subtitle: 'Double inhale, slow exhale · calms fast',
+          science: 'Research from Stanford Medicine (Balban et al., 2023, Cell Reports Medicine) found 5 minutes of daily cyclic sighing improved mood and lowered stress markers more than mindfulness meditation in their trial. The short top-up inhale re-inflates tiny air sacs, and the long exhale taps the body’s calming brake.',
+          phases: [
+            { type: 'inhale', label: 'Inhale', dur: 2 },
+            { type: 'topup', label: 'Top up', dur: 1 },
+            { type: 'exhale', label: 'Exhale', dur: 6 }
+          ]
+        },
+        box: {
+          name: 'Box',
+          subtitle: 'Equal rhythm · steadies focus',
+          science: 'Equal-count paced breathing slows breathing rate and helps interrupt racing thoughts during busy or stressful moments. Common in clinical stress management and high-pressure focus training.',
+          phases: [
+            { type: 'inhale', label: 'Inhale', dur: 4 },
+            { type: 'holdFull', label: 'Hold', dur: 4 },
+            { type: 'exhale', label: 'Exhale', dur: 4 },
+            { type: 'holdEmpty', label: 'Hold', dur: 4 }
+          ]
+        },
+        '478': {
+          name: '4-7-8',
+          subtitle: 'Long exhale · slows down for rest',
+          science: 'Extending the exhale longer than the inhale encourages parasympathetic (“rest and digest”) activity and slows heart rate, making it gentle for winding down before sleep.',
+          phases: [
+            { type: 'inhale', label: 'Inhale', dur: 4 },
+            { type: 'holdFull', label: 'Hold', dur: 7 },
+            { type: 'exhale', label: 'Exhale', dur: 8 }
+          ]
+        }
+      };
+
+      const VALID_THEMES = ['sakura', 'berry', 'linen', 'lilac', 'minimal'];
+      const VALID_TECHS = ['sigh', 'box', '478'];
+      const VALID_DURS = ['1', '2', '3', '5', 'open'];
+      const VALID_STYLES = ['orb', 'ring'];
+      const RING_R = 108;
+      const CIRC = 2 * Math.PI * RING_R;
+      const STORAGE_KEY = 'soft_weeks_breath_clean_v1';
+
+      // Safe localStorage helpers (iframe privacy safe)
+      function readStore() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writeStore(obj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {
+          // Ignore blocked third-party iframe storage
+        }
+      }
+
+      const stored = readStore();
+      const params = new URLSearchParams(window.location.search);
+
+      function pick(val, list, fallback) {
+        return (val && list.includes(val)) ? val : fallback;
+      }
+
+      const state = {
+        theme: pick(params.get('theme'), VALID_THEMES, pick(stored.theme, VALID_THEMES, 'sakura')),
+        tech: pick(params.get('tech'), VALID_TECHS, pick(stored.tech, VALID_TECHS, 'sigh')),
+        dur: pick(params.get('dur'), VALID_DURS, pick(stored.dur, VALID_DURS, '2')),
+        style: pick(params.get('style'), VALID_STYLES, pick(stored.style, VALID_STYLES, 'orb')),
+        sound: false // Strictly OFF by default
+      };
+
+      function persist() {
+        writeStore({
+          theme: state.theme,
+          tech: state.tech,
+          dur: state.dur,
+          style: state.style
+        });
+      }
+
+      // ============================================================
+      // 2. DOM Elements
+      // ============================================================
+      const el = {
+        verticalCredit: document.getElementById('verticalCredit'),
+        techTabs: document.querySelectorAll('.tech-tab'),
+        techSubtitle: document.getElementById('techSubtitle'),
+        orbBtn: document.getElementById('orbBtn'),
+        orbLayers: document.getElementById('orbLayers'),
+        phaseArc: document.getElementById('phaseArc'),
+        ringDot: document.getElementById('ringDot'),
+        phaseCue: document.getElementById('phaseCue'),
+        phaseCount: document.getElementById('phaseCount'),
+        completionView: document.getElementById('completionView'),
+        completionSub: document.getElementById('completionSub'),
+        breatheAgainBtn: document.getElementById('breatheAgainBtn'),
+        bottomRow: document.getElementById('bottomRow'),
+        startBtn: document.getElementById('startBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        sessionTimer: document.getElementById('sessionTimer'),
+        progressFill: document.getElementById('progressFill'),
+        infoBtn: document.getElementById('infoBtn'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        settingsBtn: document.getElementById('settingsBtn'),
+        infoOverlay: document.getElementById('infoOverlay'),
+        closeInfoBtn: document.getElementById('closeInfoBtn'),
+        doneInfoBtn: document.getElementById('doneInfoBtn'),
+        infoTitle: document.getElementById('infoTitle'),
+        infoBody: document.getElementById('infoBody'),
+        settingsOverlay: document.getElementById('settingsOverlay'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        doneSettingsBtn: document.getElementById('doneSettingsBtn'),
+        themeSwatches: document.getElementById('themeSwatches'),
+        styleChips: document.getElementById('styleChips'),
+        durChips: document.getElementById('durChips'),
+        copyUrlBtn: document.getElementById('copyUrlBtn')
+      };
+
+      // ============================================================
+      // 3. Soft Web Audio Chime (OFF by default)
+      // ============================================================
+      let audioCtx = null;
+
+      function playChime(type) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          const freq = type === 'inhale' ? 329.63 : (type === 'topup' ? 392.0 : 261.63);
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.042, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.4);
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      // ============================================================
+      // 4. Engine State & Utilities
+      // ============================================================
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const engine = {
+        status: 'idle', // 'idle' | 'running' | 'paused' | 'complete'
+        phaseIdx: 0,
+        phaseMs: 0,
+        sessionMs: 0,
+        breaths: 0,
+        lastTime: performance.now(),
+        finishingExhale: false
+      };
+
+      function getTargetSec() {
+        return state.dur === 'open' ? 0 : parseInt(state.dur, 10) * 60;
+      }
+
+      function easeSine(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return 0.5 - 0.5 * Math.cos(Math.PI * c);
+      }
+
+      function formatTimer(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function updateBreathCredit() {
+        const label = engine.breaths === 1 ? 'breath' : 'breaths';
+        el.verticalCredit.textContent = `Soft Weeks · ${engine.breaths} ${label}`;
+      }
+
+      function updateSoundUI() {
+        el.soundBtn.classList.toggle('is-active', state.sound);
+        el.soundIcon.innerHTML = state.sound
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      }
+
+      function applyAppearance() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        el.orbBtn.setAttribute('data-style', state.style);
+
+        const tech = TECHNIQUES[state.tech];
+        el.techTabs.forEach(tab => {
+          const active = tab.dataset.tech === state.tech;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        el.techSubtitle.textContent = tech.subtitle;
+        el.infoTitle.textContent = tech.name;
+        el.infoBody.textContent = tech.science;
+
+        // Timer visibility
+        if (state.dur === 'open') {
+          el.sessionTimer.classList.add('is-hidden');
+        } else {
+          el.sessionTimer.classList.remove('is-hidden');
+          if (engine.status === 'idle') {
+            el.sessionTimer.textContent = formatTimer(getTargetSec());
+          }
+        }
+
+        // Settings active states
+        el.themeSwatches.querySelectorAll('.swatch-circle').forEach(b => {
+          b.classList.toggle('active', b.dataset.theme === state.theme);
+        });
+        el.styleChips.querySelectorAll('.chip-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.style === state.style);
+        });
+        el.durChips.querySelectorAll('.chip-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.dur === state.dur);
+        });
+
+        updateSoundUI();
+        updateBreathCredit();
+      }
+
+      function setVisualOrb(scale, opacity, phaseProgress) {
+        if (reducedMotion.matches) {
+          el.orbLayers.style.transform = 'scale(0.92)';
+          el.orbLayers.style.opacity = String(opacity);
+        } else {
+          el.orbLayers.style.transform = `scale(${scale.toFixed(4)})`;
+          el.orbLayers.style.opacity = String(opacity.toFixed(3));
+        }
+
+        // Razor-thin progress arc
+        const offset = CIRC * (1 - phaseProgress);
+        el.phaseArc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+
+        // Gliding rose dot on Minimal Ring
+        const angleRad = (phaseProgress * 2 * Math.PI) - Math.PI / 2;
+        const dx = 120 + RING_R * Math.cos(angleRad);
+        const dy = 120 + RING_R * Math.sin(angleRad);
+        el.ringDot.setAttribute('cx', dx.toFixed(2));
+        el.ringDot.setAttribute('cy', dy.toFixed(2));
+      }
+
+      function updateControlsUI() {
+        const isIdle = engine.status === 'idle';
+        const isRun = engine.status === 'running';
+        const isDone = engine.status === 'complete';
+
+        el.orbBtn.style.display = isDone ? 'none' : 'flex';
+        el.completionView.classList.toggle('is-visible', isDone);
+        el.bottomRow.style.display = isDone ? 'none' : 'flex';
+
+        if (isIdle) {
+          el.startBtn.textContent = 'Start';
+          el.phaseCue.textContent = 'Ready';
+          el.phaseCount.classList.add('is-hidden');
+          el.phaseCount.textContent = '';
+          el.resetBtn.classList.remove('is-active');
+        } else if (isRun) {
+          el.startBtn.textContent = 'Pause';
+          el.phaseCount.classList.remove('is-hidden');
+          el.resetBtn.classList.add('is-active');
+        } else if (engine.status === 'paused') {
+          el.startBtn.textContent = 'Resume';
+          el.resetBtn.classList.add('is-active');
+        }
+      }
+
+      // ============================================================
+      // 5. Session Controls
+      // ============================================================
+      function resetSession() {
+        engine.status = 'idle';
+        engine.phaseIdx = 0;
+        engine.phaseMs = 0;
+        engine.sessionMs = 0;
+        engine.breaths = 0;
+        engine.finishingExhale = false;
+        engine.lastTime = performance.now();
+        el.progressFill.style.width = '0%';
+        setVisualOrb(0.76, 0.85, 0);
+        if (state.dur !== 'open') el.sessionTimer.textContent = formatTimer(getTargetSec());
+        updateBreathCredit();
+        updateControlsUI();
+      }
+
+      function toggleStartPause() {
+        if (engine.status === 'idle' || engine.status === 'complete') {
+          resetSession();
+          engine.status = 'running';
+          engine.lastTime = performance.now();
+          playChime(TECHNIQUES[state.tech].phases[0].type);
+          updateControlsUI();
+        } else if (engine.status === 'running') {
+          engine.status = 'paused';
+          updateControlsUI();
+        } else if (engine.status === 'paused') {
+          engine.status = 'running';
+          engine.lastTime = performance.now();
+          updateControlsUI();
+        }
+      }
+
+      function finishSession() {
+        engine.status = 'complete';
+        el.progressFill.style.width = '100%';
+        const label = engine.breaths === 1 ? 'breath' : 'breaths';
+        el.completionSub.textContent = `${engine.breaths} ${label} completed`;
+        playChime('exhale');
+        updateControlsUI();
+      }
+
+      // ============================================================
+      // 6. Drift-Free Animation Loop
+      // ============================================================
+      function tick(now) {
+        const dt = Math.min(Math.max(now - engine.lastTime, 0), 100);
+        engine.lastTime = now;
+
+        const tech = TECHNIQUES[state.tech];
+        const targetSec = getTargetSec();
+
+        if (engine.status === 'idle') {
+          const idleWave = 0.5 + 0.5 * Math.sin(now / 2200);
+          setVisualOrb(0.74 + idleWave * 0.04, 0.80 + idleWave * 0.14, 0);
+        } else if (engine.status === 'running') {
+          engine.phaseMs += dt;
+          engine.sessionMs += dt;
+
+          // Flag gentle exhale wrap-up when timer expires
+          if (targetSec > 0 && engine.sessionMs >= targetSec * 1000 && !engine.finishingExhale) {
+            engine.finishingExhale = true;
+            const cur = tech.phases[engine.phaseIdx];
+            if (cur.type !== 'exhale') {
+              // Complete smoothly after finishing this brief cycle's exhale
+              const exIdx = tech.phases.findIndex(p => p.type === 'exhale');
+              if (exIdx >= 0) {
+                engine.phaseIdx = exIdx;
+                engine.phaseMs = 0;
+                playChime('exhale');
+              } else {
+                finishSession();
+                requestAnimationFrame(tick);
+                return;
+              }
+            }
+          }
+
+          const curPhase = tech.phases[engine.phaseIdx];
+          if (engine.phaseMs >= curPhase.dur * 1000) {
+            engine.phaseMs -= curPhase.dur * 1000;
+            if (engine.finishingExhale) {
+              engine.breaths++;
+              updateBreathCredit();
+              finishSession();
+              requestAnimationFrame(tick);
+              return;
+            }
+            engine.phaseIdx++;
+            if (engine.phaseIdx >= tech.phases.length) {
+              engine.phaseIdx = 0;
+              engine.breaths++;
+              updateBreathCredit();
+            }
+            playChime(tech.phases[engine.phaseIdx].type);
+          }
+
+          // Smooth orb scale & opacity interpolation
+          const p = tech.phases[engine.phaseIdx];
+          const t = Math.min(1, engine.phaseMs / (p.dur * 1000));
+          const e = easeSine(t);
+          const hasTopUp = tech.phases.some(ph => ph.type === 'topup');
+
+          let scale = 0.78;
+          let opacity = 0.88;
+
+          if (p.type === 'inhale') {
+            scale = 0.62 + (0.98 - 0.62) * e;
+            opacity = 0.62 + 0.32 * e;
+          } else if (p.type === 'topup') {
+            scale = 0.98 + (1.08 - 0.98) * e;
+            opacity = 0.94 + 0.06 * e;
+          } else if (p.type === 'holdFull') {
+            scale = 0.98 + Math.sin(now / 700) * 0.012;
+            opacity = 0.96;
+          } else if (p.type === 'exhale') {
+            const startScale = hasTopUp ? 1.08 : 0.98;
+            scale = startScale - (startScale - 0.62) * e;
+            opacity = 0.98 - 0.36 * e;
+          } else if (p.type === 'holdEmpty') {
+            scale = 0.62;
+            opacity = 0.58;
+          }
+
+          setVisualOrb(scale, opacity, t);
+
+          // Text cue & quiet countdown number
+          el.phaseCue.textContent = p.label;
+          el.phaseCount.textContent = String(Math.max(1, Math.ceil(p.dur - engine.phaseMs / 1000)));
+
+          // Session timer & bottom hairline progress
+          if (targetSec > 0) {
+            const clampedMs = Math.min(engine.sessionMs, targetSec * 1000);
+            el.sessionTimer.textContent = formatTimer(targetSec - clampedMs / 1000);
+            el.progressFill.style.width = `${((clampedMs / (targetSec * 1000)) * 100).toFixed(2)}%`;
+          } else {
+            el.progressFill.style.width = '0%';
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // 7. Events & Keyboard Shortcuts
+      // ============================================================
+      el.techTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.tech = tab.dataset.tech;
+          persist();
+          resetSession();
+          applyAppearance();
+        });
+      });
+
+      el.orbBtn.addEventListener('click', toggleStartPause);
+      el.startBtn.addEventListener('click', toggleStartPause);
+      el.resetBtn.addEventListener('click', resetSession);
+      el.breatheAgainBtn.addEventListener('click', toggleStartPause);
+
+      function toggleSound() {
+        state.sound = !state.sound;
+        updateSoundUI();
+        if (state.sound) playChime('inhale');
+      }
+      el.soundBtn.addEventListener('click', toggleSound);
+
+      // Overlays
+      function closeAllOverlays() {
+        el.infoOverlay.classList.remove('open');
+        el.settingsOverlay.classList.remove('open');
+      }
+      el.infoBtn.addEventListener('click', () => {
+        const wasOpen = el.infoOverlay.classList.contains('open');
+        closeAllOverlays();
+        if (!wasOpen) el.infoOverlay.classList.add('open');
+      });
+      el.closeInfoBtn.addEventListener('click', closeAllOverlays);
+      el.doneInfoBtn.addEventListener('click', closeAllOverlays);
+
+      el.settingsBtn.addEventListener('click', () => {
+        const wasOpen = el.settingsOverlay.classList.contains('open');
+        closeAllOverlays();
+        if (!wasOpen) el.settingsOverlay.classList.add('open');
+      });
+      el.closeSettingsBtn.addEventListener('click', closeAllOverlays);
+      el.doneSettingsBtn.addEventListener('click', closeAllOverlays);
+
+      // Settings controls
+      el.themeSwatches.addEventListener('click', (e) => {
+        const btn = e.target.closest('.swatch-circle');
+        if (!btn) return;
+        state.theme = btn.dataset.theme;
+        persist();
+        applyAppearance();
+      });
+
+      el.styleChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.style = btn.dataset.style;
+        persist();
+        applyAppearance();
+      });
+
+      el.durChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        state.dur = btn.dataset.dur;
+        persist();
+        resetSession();
+        applyAppearance();
+      });
+
+      // Copy Notion Embed URL with query params
+      el.copyUrlBtn.addEventListener('click', () => {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('theme', state.theme);
+        url.searchParams.set('tech', state.tech);
+        url.searchParams.set('dur', state.dur);
+        url.searchParams.set('style', state.style);
+        const text = url.toString();
+
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copyUrlBtn.textContent = 'Copied!';
+          setTimeout(() => { el.copyUrlBtn.textContent = 'Copy Notion Embed URL'; }, 1800);
+        } catch (err) {
+          el.copyUrlBtn.textContent = 'Select & copy URL';
+          setTimeout(() => { el.copyUrlBtn.textContent = 'Copy Notion Embed URL'; }, 1800);
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllOverlays();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          toggleStartPause();
+        } else if (e.key === 'r' || e.key === 'R') {
+          resetSession();
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleSound();
+        }
+      });
+
+      // Automatic safe pause when tab is hidden
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && engine.status === 'running') {
+          engine.status = 'paused';
+          updateControlsUI();
+        } else {
+          engine.lastTime = performance.now();
+        }
+      });
+
+      // Boot
+      applyAppearance();
+      updateControlsUI();
+      setVisualOrb(0.76, 0.85, 0);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
